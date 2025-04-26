@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BTopicStudentMapper">
+    
+    <resultMap type="BTopicStudent" id="BTopicStudentResult">
+        <result property="id"    column="id"    />
+        <result property="homeworkStudentId"    column="homework_student_id"    />
+        <result property="studentId"    column="student_id"    />
+        <result property="infoState"    column="info_state"    />
+        <result property="topicId"    column="topic_id"    />
+        <result property="answerInfo"    column="answer_info"    />
+        <result property="infoNum"    column="info_num"    />
+        <result property="infoCorrect"    column="info_correct"    />
+    </resultMap>
+
+    <sql id="selectBTopicStudentVo">
+        select id, homework_student_id, student_id, info_state, topic_id, answer_info, info_num, info_correct from b_topic_student
+    </sql>
+
+    <select id="selectBTopicStudentList" parameterType="BTopicStudent" resultMap="BTopicStudentResult">
+        <include refid="selectBTopicStudentVo"/>
+        <where>  
+            <if test="homeworkStudentId != null "> and homework_student_id = #{homeworkStudentId}</if>
+            <if test="studentId != null "> and student_id = #{studentId}</if>
+            <if test="infoState != null  and infoState != ''"> and info_state = #{infoState}</if>
+            <if test="topicId != null "> and topic_id = #{topicId}</if>
+            <if test="answerInfo != null  and answerInfo != ''"> and answer_info = #{answerInfo}</if>
+            <if test="infoNum != null  and infoNum != ''"> and info_num = #{infoNum}</if>
+            <if test="infoCorrect != null  and infoCorrect != ''"> and info_correct = #{infoCorrect}</if>
+        </where>
+    </select>
+    
+    <select id="selectBTopicStudentById" parameterType="Long" resultMap="BTopicStudentResult">
+        <include refid="selectBTopicStudentVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertBTopicStudent" parameterType="BTopicStudent" useGeneratedKeys="true" keyProperty="id">
+        insert into b_topic_student
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="homeworkStudentId != null">homework_student_id,</if>
+            <if test="studentId != null">student_id,</if>
+            <if test="infoState != null">info_state,</if>
+            <if test="topicId != null">topic_id,</if>
+            <if test="answerInfo != null">answer_info,</if>
+            <if test="infoNum != null">info_num,</if>
+            <if test="infoCorrect != null">info_correct,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="homeworkStudentId != null">#{homeworkStudentId},</if>
+            <if test="studentId != null">#{studentId},</if>
+            <if test="infoState != null">#{infoState},</if>
+            <if test="topicId != null">#{topicId},</if>
+            <if test="answerInfo != null">#{answerInfo},</if>
+            <if test="infoNum != null">#{infoNum},</if>
+            <if test="infoCorrect != null">#{infoCorrect},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBTopicStudent" parameterType="BTopicStudent">
+        update b_topic_student
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="homeworkStudentId != null">homework_student_id = #{homeworkStudentId},</if>
+            <if test="studentId != null">student_id = #{studentId},</if>
+            <if test="infoState != null">info_state = #{infoState},</if>
+            <if test="topicId != null">topic_id = #{topicId},</if>
+            <if test="answerInfo != null">answer_info = #{answerInfo},</if>
+            <if test="infoNum != null">info_num = #{infoNum},</if>
+            <if test="infoCorrect != null">info_correct = #{infoCorrect},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBTopicStudentById" parameterType="Long">
+        delete from b_topic_student where id = #{id}
+    </delete>
+
+    <delete id="deleteBTopicStudentByIds" parameterType="String">
+        delete from b_topic_student where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

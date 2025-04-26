@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BCommentTypeMapper">
+    
+    <resultMap type="BCommentType" id="BCommentTypeResult">
+        <result property="commentTypeId"    column="comment_type_id"    />
+        <result property="courseId"    column="course_id"    />
+        <result property="commentTypeName"    column="comment_type_name"    />
+    </resultMap>
+
+    <sql id="selectBCommentTypeVo">
+        select comment_type_id, course_id, comment_type_name from b_comment_type
+    </sql>
+
+    <select id="selectBCommentTypeList" parameterType="BCommentType" resultMap="BCommentTypeResult">
+        <include refid="selectBCommentTypeVo"/>
+        <where>  
+            <if test="courseId != null "> and course_id = #{courseId}</if>
+            <if test="commentTypeName != null  and commentTypeName != ''"> and comment_type_name like concat('%', #{commentTypeName}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectBCommentTypeByCommentTypeId" parameterType="Long" resultMap="BCommentTypeResult">
+        <include refid="selectBCommentTypeVo"/>
+        where comment_type_id = #{commentTypeId}
+    </select>
+        
+    <insert id="insertBCommentType" parameterType="BCommentType" useGeneratedKeys="true" keyProperty="commentTypeId">
+        insert into b_comment_type
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">course_id,</if>
+            <if test="commentTypeName != null">comment_type_name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">#{courseId},</if>
+            <if test="commentTypeName != null">#{commentTypeName},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBCommentType" parameterType="BCommentType">
+        update b_comment_type
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="courseId != null">course_id = #{courseId},</if>
+            <if test="commentTypeName != null">comment_type_name = #{commentTypeName},</if>
+        </trim>
+        where comment_type_id = #{commentTypeId}
+    </update>
+
+    <delete id="deleteBCommentTypeByCommentTypeId" parameterType="Long">
+        delete from b_comment_type where comment_type_id = #{commentTypeId}
+    </delete>
+
+    <delete id="deleteBCommentTypeByCommentTypeIds" parameterType="String">
+        delete from b_comment_type where comment_type_id in 
+        <foreach item="commentTypeId" collection="array" open="(" separator="," close=")">
+            #{commentTypeId}
+        </foreach>
+    </delete>
+</mapper>

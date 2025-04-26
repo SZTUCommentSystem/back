@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BTopicLabelMapper">
+    
+    <resultMap type="BTopicLabel" id="BTopicLabelResult">
+        <result property="topicLabelId"    column="topic_label_id"    />
+        <result property="courseId"    column="course_id"    />
+        <result property="chapterId"    column="chapter_id"    />
+        <result property="topicLabelName"    column="topic_label_name"    />
+    </resultMap>
+
+    <sql id="selectBTopicLabelVo">
+        select topic_label_id, course_id, chapter_id, topic_label_name from b_topic_label
+    </sql>
+
+    <select id="selectBTopicLabelList" parameterType="BTopicLabel" resultMap="BTopicLabelResult">
+        <include refid="selectBTopicLabelVo"/>
+        <where>  
+            <if test="courseId != null "> and course_id = #{courseId}</if>
+            <if test="chapterId != null "> and chapter_id = #{chapterId}</if>
+            <if test="topicLabelName != null  and topicLabelName != ''"> and topic_label_name like concat('%', #{topicLabelName}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectBTopicLabelByTopicLabelId" parameterType="Long" resultMap="BTopicLabelResult">
+        <include refid="selectBTopicLabelVo"/>
+        where topic_label_id = #{topicLabelId}
+    </select>
+        
+    <insert id="insertBTopicLabel" parameterType="BTopicLabel" useGeneratedKeys="true" keyProperty="topicLabelId">
+        insert into b_topic_label
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">course_id,</if>
+            <if test="chapterId != null">chapter_id,</if>
+            <if test="topicLabelName != null">topic_label_name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">#{courseId},</if>
+            <if test="chapterId != null">#{chapterId},</if>
+            <if test="topicLabelName != null">#{topicLabelName},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBTopicLabel" parameterType="BTopicLabel">
+        update b_topic_label
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="courseId != null">course_id = #{courseId},</if>
+            <if test="chapterId != null">chapter_id = #{chapterId},</if>
+            <if test="topicLabelName != null">topic_label_name = #{topicLabelName},</if>
+        </trim>
+        where topic_label_id = #{topicLabelId}
+    </update>
+
+    <delete id="deleteBTopicLabelByTopicLabelId" parameterType="Long">
+        delete from b_topic_label where topic_label_id = #{topicLabelId}
+    </delete>
+
+    <delete id="deleteBTopicLabelByTopicLabelIds" parameterType="String">
+        delete from b_topic_label where topic_label_id in 
+        <foreach item="topicLabelId" collection="array" open="(" separator="," close=")">
+            #{topicLabelId}
+        </foreach>
+    </delete>
+</mapper>

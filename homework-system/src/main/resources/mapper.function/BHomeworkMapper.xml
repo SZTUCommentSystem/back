@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BHomeworkMapper">
+    
+    <resultMap type="BHomework" id="BHomeworkResult">
+        <result property="homeworkId"    column="homework_id"    />
+        <result property="courseId"    column="course_id"    />
+        <result property="homeworkTitle"    column="homework_title"    />
+        <result property="homeworkContentId"    column="homework_content_id"    />
+        <result property="homeworkDescribe"    column="homework_describe"    />
+        <result property="topicIds"    column="topic_ids"    />
+        <result property="limitTime"    column="limit_time"    />
+        <result property="classIds"    column="class_ids"    />
+        <result property="userId"    column="user_id"    />
+    </resultMap>
+
+    <sql id="selectBHomeworkVo">
+        select homework_id, course_id, homework_title, homework_content_id, homework_describe, topic_ids, limit_time, class_ids, user_id from b_homework
+    </sql>
+
+    <select id="selectBHomeworkList" parameterType="BHomework" resultMap="BHomeworkResult">
+        <include refid="selectBHomeworkVo"/>
+        <where>  
+            <if test="courseId != null "> and course_id = #{courseId}</if>
+            <if test="homeworkTitle != null  and homeworkTitle != ''"> and homework_title = #{homeworkTitle}</if>
+            <if test="homeworkContentId != null "> and homework_content_id = #{homeworkContentId}</if>
+            <if test="homeworkDescribe != null  and homeworkDescribe != ''"> and homework_describe = #{homeworkDescribe}</if>
+            <if test="topicIds != null  and topicIds != ''"> and topic_ids = #{topicIds}</if>
+            <if test="limitTime != null "> and limit_time = #{limitTime}</if>
+            <if test="classIds != null  and classIds != ''"> and class_ids = #{classIds}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+        </where>
+    </select>
+    
+    <select id="selectBHomeworkByHomeworkId" parameterType="Long" resultMap="BHomeworkResult">
+        <include refid="selectBHomeworkVo"/>
+        where homework_id = #{homeworkId}
+    </select>
+        
+    <insert id="insertBHomework" parameterType="BHomework" useGeneratedKeys="true" keyProperty="homeworkId">
+        insert into b_homework
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">course_id,</if>
+            <if test="homeworkTitle != null">homework_title,</if>
+            <if test="homeworkContentId != null">homework_content_id,</if>
+            <if test="homeworkDescribe != null">homework_describe,</if>
+            <if test="topicIds != null">topic_ids,</if>
+            <if test="limitTime != null">limit_time,</if>
+            <if test="classIds != null">class_ids,</if>
+            <if test="userId != null">user_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">#{courseId},</if>
+            <if test="homeworkTitle != null">#{homeworkTitle},</if>
+            <if test="homeworkContentId != null">#{homeworkContentId},</if>
+            <if test="homeworkDescribe != null">#{homeworkDescribe},</if>
+            <if test="topicIds != null">#{topicIds},</if>
+            <if test="limitTime != null">#{limitTime},</if>
+            <if test="classIds != null">#{classIds},</if>
+            <if test="userId != null">#{userId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBHomework" parameterType="BHomework">
+        update b_homework
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="courseId != null">course_id = #{courseId},</if>
+            <if test="homeworkTitle != null">homework_title = #{homeworkTitle},</if>
+            <if test="homeworkContentId != null">homework_content_id = #{homeworkContentId},</if>
+            <if test="homeworkDescribe != null">homework_describe = #{homeworkDescribe},</if>
+            <if test="topicIds != null">topic_ids = #{topicIds},</if>
+            <if test="limitTime != null">limit_time = #{limitTime},</if>
+            <if test="classIds != null">class_ids = #{classIds},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+        </trim>
+        where homework_id = #{homeworkId}
+    </update>
+
+    <delete id="deleteBHomeworkByHomeworkId" parameterType="Long">
+        delete from b_homework where homework_id = #{homeworkId}
+    </delete>
+
+    <delete id="deleteBHomeworkByHomeworkIds" parameterType="String">
+        delete from b_homework where homework_id in 
+        <foreach item="homeworkId" collection="array" open="(" separator="," close=")">
+            #{homeworkId}
+        </foreach>
+    </delete>
+</mapper>

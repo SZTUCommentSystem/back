@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BClassMapper">
+    
+    <resultMap type="BClass" id="BClassResult">
+        <result property="classId"    column="class_id"    />
+        <result property="courseId"    column="course_id"    />
+        <result property="className"    column="class_name"    />
+        <result property="classState"    column="class_state"    />
+        <result property="lastTime"    column="last_time"    />
+        <result property="svgNum"    column="svg_num"    />
+    </resultMap>
+
+    <sql id="selectBClassVo">
+        select class_id, course_id, class_name, class_state, last_time, svg_num from b_class
+    </sql>
+
+    <select id="selectBClassList" parameterType="BClass" resultMap="BClassResult">
+        <include refid="selectBClassVo"/>
+        <where>  
+            <if test="courseId != null "> and course_id = #{courseId}</if>
+            <if test="className != null  and className != ''"> and class_name like concat('%', #{className}, '%')</if>
+            <if test="classState != null  and classState != ''"> and class_state = #{classState}</if>
+            <if test="lastTime != null "> and last_time = #{lastTime}</if>
+            <if test="svgNum != null  and svgNum != ''"> and svg_num = #{svgNum}</if>
+        </where>
+    </select>
+    
+    <select id="selectBClassByClassId" parameterType="Long" resultMap="BClassResult">
+        <include refid="selectBClassVo"/>
+        where class_id = #{classId}
+    </select>
+        
+    <insert id="insertBClass" parameterType="BClass" useGeneratedKeys="true" keyProperty="classId">
+        insert into b_class
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">course_id,</if>
+            <if test="className != null">class_name,</if>
+            <if test="classState != null">class_state,</if>
+            <if test="lastTime != null">last_time,</if>
+            <if test="svgNum != null">svg_num,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">#{courseId},</if>
+            <if test="className != null">#{className},</if>
+            <if test="classState != null">#{classState},</if>
+            <if test="lastTime != null">#{lastTime},</if>
+            <if test="svgNum != null">#{svgNum},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBClass" parameterType="BClass">
+        update b_class
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="courseId != null">course_id = #{courseId},</if>
+            <if test="className != null">class_name = #{className},</if>
+            <if test="classState != null">class_state = #{classState},</if>
+            <if test="lastTime != null">last_time = #{lastTime},</if>
+            <if test="svgNum != null">svg_num = #{svgNum},</if>
+        </trim>
+        where class_id = #{classId}
+    </update>
+
+    <delete id="deleteBClassByClassId" parameterType="Long">
+        delete from b_class where class_id = #{classId}
+    </delete>
+
+    <delete id="deleteBClassByClassIds" parameterType="String">
+        delete from b_class where class_id in 
+        <foreach item="classId" collection="array" open="(" separator="," close=")">
+            #{classId}
+        </foreach>
+    </delete>
+</mapper>

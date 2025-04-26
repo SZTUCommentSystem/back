@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BTopicTypeMapper">
+    
+    <resultMap type="BTopicType" id="BTopicTypeResult">
+        <result property="topicTypeId"    column="topic_type_id"    />
+        <result property="courseId"    column="course_id"    />
+        <result property="chapterId"    column="chapter_id"    />
+        <result property="topicTypeName"    column="topic_type_name"    />
+    </resultMap>
+
+    <sql id="selectBTopicTypeVo">
+        select topic_type_id, course_id, chapter_id, topic_type_name from b_topic_type
+    </sql>
+
+    <select id="selectBTopicTypeList" parameterType="BTopicType" resultMap="BTopicTypeResult">
+        <include refid="selectBTopicTypeVo"/>
+        <where>  
+            <if test="courseId != null "> and course_id = #{courseId}</if>
+            <if test="chapterId != null "> and chapter_id = #{chapterId}</if>
+            <if test="topicTypeName != null  and topicTypeName != ''"> and topic_type_name like concat('%', #{topicTypeName}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectBTopicTypeByTopicTypeId" parameterType="Long" resultMap="BTopicTypeResult">
+        <include refid="selectBTopicTypeVo"/>
+        where topic_type_id = #{topicTypeId}
+    </select>
+        
+    <insert id="insertBTopicType" parameterType="BTopicType" useGeneratedKeys="true" keyProperty="topicTypeId">
+        insert into b_topic_type
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">course_id,</if>
+            <if test="chapterId != null">chapter_id,</if>
+            <if test="topicTypeName != null">topic_type_name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">#{courseId},</if>
+            <if test="chapterId != null">#{chapterId},</if>
+            <if test="topicTypeName != null">#{topicTypeName},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBTopicType" parameterType="BTopicType">
+        update b_topic_type
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="courseId != null">course_id = #{courseId},</if>
+            <if test="chapterId != null">chapter_id = #{chapterId},</if>
+            <if test="topicTypeName != null">topic_type_name = #{topicTypeName},</if>
+        </trim>
+        where topic_type_id = #{topicTypeId}
+    </update>
+
+    <delete id="deleteBTopicTypeByTopicTypeId" parameterType="Long">
+        delete from b_topic_type where topic_type_id = #{topicTypeId}
+    </delete>
+
+    <delete id="deleteBTopicTypeByTopicTypeIds" parameterType="String">
+        delete from b_topic_type where topic_type_id in 
+        <foreach item="topicTypeId" collection="array" open="(" separator="," close=")">
+            #{topicTypeId}
+        </foreach>
+    </delete>
+</mapper>

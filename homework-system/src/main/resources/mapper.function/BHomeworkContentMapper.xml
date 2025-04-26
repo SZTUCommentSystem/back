@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BHomeworkContentMapper">
+    
+    <resultMap type="BHomeworkContent" id="BHomeworkContentResult">
+        <result property="homeworkContentId"    column="homework_content_id"    />
+        <result property="courseId"    column="course_id"    />
+        <result property="homeworkContentName"    column="homework_content_name"    />
+    </resultMap>
+
+    <sql id="selectBHomeworkContentVo">
+        select homework_content_id, course_id, homework_content_name from b_homework_content
+    </sql>
+
+    <select id="selectBHomeworkContentList" parameterType="BHomeworkContent" resultMap="BHomeworkContentResult">
+        <include refid="selectBHomeworkContentVo"/>
+        <where>  
+            <if test="courseId != null "> and course_id = #{courseId}</if>
+            <if test="homeworkContentName != null  and homeworkContentName != ''"> and homework_content_name like concat('%', #{homeworkContentName}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectBHomeworkContentByHomeworkContentId" parameterType="Long" resultMap="BHomeworkContentResult">
+        <include refid="selectBHomeworkContentVo"/>
+        where homework_content_id = #{homeworkContentId}
+    </select>
+        
+    <insert id="insertBHomeworkContent" parameterType="BHomeworkContent" useGeneratedKeys="true" keyProperty="homeworkContentId">
+        insert into b_homework_content
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">course_id,</if>
+            <if test="homeworkContentName != null">homework_content_name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">#{courseId},</if>
+            <if test="homeworkContentName != null">#{homeworkContentName},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBHomeworkContent" parameterType="BHomeworkContent">
+        update b_homework_content
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="courseId != null">course_id = #{courseId},</if>
+            <if test="homeworkContentName != null">homework_content_name = #{homeworkContentName},</if>
+        </trim>
+        where homework_content_id = #{homeworkContentId}
+    </update>
+
+    <delete id="deleteBHomeworkContentByHomeworkContentId" parameterType="Long">
+        delete from b_homework_content where homework_content_id = #{homeworkContentId}
+    </delete>
+
+    <delete id="deleteBHomeworkContentByHomeworkContentIds" parameterType="String">
+        delete from b_homework_content where homework_content_id in 
+        <foreach item="homeworkContentId" collection="array" open="(" separator="," close=")">
+            #{homeworkContentId}
+        </foreach>
+    </delete>
+</mapper>
