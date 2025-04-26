@@ -39,7 +39,7 @@
           icon="el-icon-plus"
           size="mini"
           @click="handleAdd"
-          v-hasPermi="['function:label:add']"
+          v-hasPermi="['function:topiclabel:add']"
         >新增</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -50,7 +50,7 @@
           size="mini"
           :disabled="single"
           @click="handleUpdate"
-          v-hasPermi="['function:label:edit']"
+          v-hasPermi="['function:topiclabel:edit']"
         >修改</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -61,7 +61,7 @@
           size="mini"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['function:label:remove']"
+          v-hasPermi="['function:topiclabel:remove']"
         >删除</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -71,13 +71,13 @@
           icon="el-icon-download"
           size="mini"
           @click="handleExport"
-          v-hasPermi="['function:label:export']"
+          v-hasPermi="['function:topiclabel:export']"
         >导出</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="labelList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="topiclabelList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="主键ID" align="center" prop="topicLabelId" />
       <el-table-column label="课程id" align="center" prop="courseId" />
@@ -90,14 +90,14 @@
             type="text"
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
-            v-hasPermi="['function:label:edit']"
+            v-hasPermi="['function:topiclabel:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
-            v-hasPermi="['function:label:remove']"
+            v-hasPermi="['function:topiclabel:remove']"
           >删除</el-button>
         </template>
       </el-table-column>
@@ -133,10 +133,10 @@
 </template>
 
 <script>
-import { listLabel, getLabel, delLabel, addLabel, updateLabel } from "@/api/function/label";
+import { listTopiclabel, getTopiclabel, delTopiclabel, addTopiclabel, updateTopiclabel } from "@/api/function/topiclabel";
 
 export default {
-  name: "Label",
+  name: "Topiclabel",
   data() {
     return {
       // 遮罩层
@@ -152,7 +152,7 @@ export default {
       // 总条数
       total: 0,
       // 标签表格数据
-      labelList: [],
+      topiclabelList: [],
       // 弹出层标题
       title: "",
       // 是否显示弹出层
@@ -179,8 +179,8 @@ export default {
     /** 查询标签列表 */
     getList() {
       this.loading = true;
-      listLabel(this.queryParams).then(response => {
-        this.labelList = response.rows;
+      listTopiclabel(this.queryParams).then(response => {
+        this.topiclabelList = response.rows;
         this.total = response.total;
         this.loading = false;
       });
@@ -226,7 +226,7 @@ export default {
     handleUpdate(row) {
       this.reset();
       const topicLabelId = row.topicLabelId || this.ids
-      getLabel(topicLabelId).then(response => {
+      getTopiclabel(topicLabelId).then(response => {
         this.form = response.data;
         this.open = true;
         this.title = "修改标签";
@@ -237,13 +237,13 @@ export default {
       this.$refs["form"].validate(valid => {
         if (valid) {
           if (this.form.topicLabelId != null) {
-            updateLabel(this.form).then(response => {
+            updateTopiclabel(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addLabel(this.form).then(response => {
+            addTopiclabel(this.form).then(response => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -256,7 +256,7 @@ export default {
     handleDelete(row) {
       const topicLabelIds = row.topicLabelId || this.ids;
       this.$modal.confirm('是否确认删除标签编号为"' + topicLabelIds + '"的数据项？').then(function() {
-        return delLabel(topicLabelIds);
+        return delTopiclabel(topicLabelIds);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
@@ -264,9 +264,9 @@ export default {
     },
     /** 导出按钮操作 */
     handleExport() {
-      this.download('function/label/export', {
+      this.download('function/topiclabel/export', {
         ...this.queryParams
-      }, `label_${new Date().getTime()}.xlsx`)
+      }, `topiclabel_${new Date().getTime()}.xlsx`)
     }
   }
 };

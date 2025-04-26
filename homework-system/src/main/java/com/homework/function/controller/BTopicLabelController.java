@@ -28,7 +28,7 @@ import com.homework.common.core.page.TableDataInfo;
  * @date 2025-04-26
  */
 @RestController
-@RequestMapping("/function/label")
+@RequestMapping("/function/topiclabel")
 public class BTopicLabelController extends BaseController
 {
     @Autowired
@@ -37,7 +37,7 @@ public class BTopicLabelController extends BaseController
     /**
      * 查询标签列表
      */
-    @PreAuthorize("@ss.hasPermi('function:label:list')")
+    @PreAuthorize("@ss.hasPermi('function:topiclabel:list')")
     @GetMapping("/list")
     public TableDataInfo list(BTopicLabel bTopicLabel)
     {
@@ -49,7 +49,7 @@ public class BTopicLabelController extends BaseController
     /**
      * 导出标签列表
      */
-    @PreAuthorize("@ss.hasPermi('function:label:export')")
+    @PreAuthorize("@ss.hasPermi('function:topiclabel:export')")
     @Log(title = "标签", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, BTopicLabel bTopicLabel)
@@ -62,7 +62,7 @@ public class BTopicLabelController extends BaseController
     /**
      * 获取标签详细信息
      */
-    @PreAuthorize("@ss.hasPermi('function:label:query')")
+    @PreAuthorize("@ss.hasPermi('function:topiclabel:query')")
     @GetMapping(value = "/{topicLabelId}")
     public AjaxResult getInfo(@PathVariable("topicLabelId") Long topicLabelId)
     {
@@ -72,7 +72,7 @@ public class BTopicLabelController extends BaseController
     /**
      * 新增标签
      */
-    @PreAuthorize("@ss.hasPermi('function:label:add')")
+    @PreAuthorize("@ss.hasPermi('function:topiclabel:add')")
     @Log(title = "标签", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody BTopicLabel bTopicLabel)
@@ -83,7 +83,7 @@ public class BTopicLabelController extends BaseController
     /**
      * 修改标签
      */
-    @PreAuthorize("@ss.hasPermi('function:label:edit')")
+    @PreAuthorize("@ss.hasPermi('function:topiclabel:edit')")
     @Log(title = "标签", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody BTopicLabel bTopicLabel)
@@ -94,7 +94,7 @@ public class BTopicLabelController extends BaseController
     /**
      * 删除标签
      */
-    @PreAuthorize("@ss.hasPermi('function:label:remove')")
+    @PreAuthorize("@ss.hasPermi('function:topiclabel:remove')")
     @Log(title = "标签", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{topicLabelIds}")
     public AjaxResult remove(@PathVariable Long[] topicLabelIds)

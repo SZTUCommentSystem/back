@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询学生作业列表
+// 查询学生信息列表
 export function listStudent(query) {
   return request({
     url: '/function/student/list',
@@ -9,15 +9,15 @@ export function listStudent(query) {
   })
 }
 
-// 查询学生作业详细
-export function getStudent(id) {
+// 查询学生信息详细
+export function getStudent(studentId) {
   return request({
-    url: '/function/student/' + id,
+    url: '/function/student/' + studentId,
     method: 'get'
   })
 }
 
-// 新增学生作业
+// 新增学生信息
 export function addStudent(data) {
   return request({
     url: '/function/student',
@@ -26,7 +26,7 @@ export function addStudent(data) {
   })
 }
 
-// 修改学生作业
+// 修改学生信息
 export function updateStudent(data) {
   return request({
     url: '/function/student',
@@ -35,10 +35,10 @@ export function updateStudent(data) {
   })
 }
 
-// 删除学生作业
-export function delStudent(id) {
+// 删除学生信息
+export function delStudent(studentId) {
   return request({
-    url: '/function/student/' + id,
+    url: '/function/student/' + studentId,
     method: 'delete'
   })
 }

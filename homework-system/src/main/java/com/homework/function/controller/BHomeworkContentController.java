@@ -28,7 +28,7 @@ import com.homework.common.core.page.TableDataInfo;
  * @date 2025-04-26
  */
 @RestController
-@RequestMapping("/function/content")
+@RequestMapping("/function/homeworkcontent")
 public class BHomeworkContentController extends BaseController
 {
     @Autowired
@@ -37,7 +37,7 @@ public class BHomeworkContentController extends BaseController
     /**
      * 查询作业分类列表
      */
-    @PreAuthorize("@ss.hasPermi('function:content:list')")
+    @PreAuthorize("@ss.hasPermi('function:homeworkcontent:list')")
     @GetMapping("/list")
     public TableDataInfo list(BHomeworkContent bHomeworkContent)
     {
@@ -49,7 +49,7 @@ public class BHomeworkContentController extends BaseController
     /**
      * 导出作业分类列表
      */
-    @PreAuthorize("@ss.hasPermi('function:content:export')")
+    @PreAuthorize("@ss.hasPermi('function:homeworkcontent:export')")
     @Log(title = "作业分类", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, BHomeworkContent bHomeworkContent)
@@ -62,7 +62,7 @@ public class BHomeworkContentController extends BaseController
     /**
      * 获取作业分类详细信息
      */
-    @PreAuthorize("@ss.hasPermi('function:content:query')")
+    @PreAuthorize("@ss.hasPermi('function:homeworkcontent:query')")
     @GetMapping(value = "/{homeworkContentId}")
     public AjaxResult getInfo(@PathVariable("homeworkContentId") Long homeworkContentId)
     {
@@ -72,7 +72,7 @@ public class BHomeworkContentController extends BaseController
     /**
      * 新增作业分类
      */
-    @PreAuthorize("@ss.hasPermi('function:content:add')")
+    @PreAuthorize("@ss.hasPermi('function:homeworkcontent:add')")
     @Log(title = "作业分类", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody BHomeworkContent bHomeworkContent)
@@ -83,7 +83,7 @@ public class BHomeworkContentController extends BaseController
     /**
      * 修改作业分类
      */
-    @PreAuthorize("@ss.hasPermi('function:content:edit')")
+    @PreAuthorize("@ss.hasPermi('function:homeworkcontent:edit')")
     @Log(title = "作业分类", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody BHomeworkContent bHomeworkContent)
@@ -94,7 +94,7 @@ public class BHomeworkContentController extends BaseController
     /**
      * 删除作业分类
      */
-    @PreAuthorize("@ss.hasPermi('function:content:remove')")
+    @PreAuthorize("@ss.hasPermi('function:homeworkcontent:remove')")
     @Log(title = "作业分类", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{homeworkContentIds}")
     public AjaxResult remove(@PathVariable Long[] homeworkContentIds)

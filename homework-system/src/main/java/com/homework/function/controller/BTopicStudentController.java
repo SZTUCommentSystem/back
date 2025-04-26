@@ -28,7 +28,7 @@ import com.homework.common.core.page.TableDataInfo;
  * @date 2025-04-26
  */
 @RestController
-@RequestMapping("/function/student")
+@RequestMapping("/function/topicstudent")
 public class BTopicStudentController extends BaseController
 {
     @Autowired
@@ -37,7 +37,7 @@ public class BTopicStudentController extends BaseController
     /**
      * 查询学生作业题目列表
      */
-    @PreAuthorize("@ss.hasPermi('function:student:list')")
+    @PreAuthorize("@ss.hasPermi('function:topicstudent:list')")
     @GetMapping("/list")
     public TableDataInfo list(BTopicStudent bTopicStudent)
     {
@@ -49,7 +49,7 @@ public class BTopicStudentController extends BaseController
     /**
      * 导出学生作业题目列表
      */
-    @PreAuthorize("@ss.hasPermi('function:student:export')")
+    @PreAuthorize("@ss.hasPermi('function:topicstudent:export')")
     @Log(title = "学生作业题目", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, BTopicStudent bTopicStudent)
@@ -62,7 +62,7 @@ public class BTopicStudentController extends BaseController
     /**
      * 获取学生作业题目详细信息
      */
-    @PreAuthorize("@ss.hasPermi('function:student:query')")
+    @PreAuthorize("@ss.hasPermi('function:topicstudent:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {
@@ -72,7 +72,7 @@ public class BTopicStudentController extends BaseController
     /**
      * 新增学生作业题目
      */
-    @PreAuthorize("@ss.hasPermi('function:student:add')")
+    @PreAuthorize("@ss.hasPermi('function:topicstudent:add')")
     @Log(title = "学生作业题目", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody BTopicStudent bTopicStudent)
@@ -83,7 +83,7 @@ public class BTopicStudentController extends BaseController
     /**
      * 修改学生作业题目
      */
-    @PreAuthorize("@ss.hasPermi('function:student:edit')")
+    @PreAuthorize("@ss.hasPermi('function:topicstudent:edit')")
     @Log(title = "学生作业题目", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody BTopicStudent bTopicStudent)
@@ -94,7 +94,7 @@ public class BTopicStudentController extends BaseController
     /**
      * 删除学生作业题目
      */
-    @PreAuthorize("@ss.hasPermi('function:student:remove')")
+    @PreAuthorize("@ss.hasPermi('function:topicstudent:remove')")
     @Log(title = "学生作业题目", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
     public AjaxResult remove(@PathVariable Long[] ids)

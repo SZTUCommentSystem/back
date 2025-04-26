@@ -1,26 +1,50 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="作业信息id" prop="homeworkId">
+      <el-form-item label="班级id" prop="classId">
         <el-input
-          v-model="queryParams.homeworkId"
-          placeholder="请输入作业信息id"
+          v-model="queryParams.classId"
+          placeholder="请输入班级id"
           clearable
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="学生id" prop="studentId">
+      <el-form-item label="学生姓名" prop="studentName">
         <el-input
-          v-model="queryParams.studentId"
-          placeholder="请输入学生id"
+          v-model="queryParams.studentName"
+          placeholder="请输入学生姓名"
           clearable
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="状态" prop="infoState">
+      <el-form-item label="手机号" prop="studentTel">
         <el-input
-          v-model="queryParams.infoState"
-          placeholder="请输入状态"
+          v-model="queryParams.studentTel"
+          placeholder="请输入手机号"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="邮箱" prop="studentEmail">
+        <el-input
+          v-model="queryParams.studentEmail"
+          placeholder="请输入邮箱"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="学号" prop="studentNo">
+        <el-input
+          v-model="queryParams.studentNo"
+          placeholder="请输入学号"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="用户id" prop="userId">
+        <el-input
+          v-model="queryParams.userId"
+          placeholder="请输入用户id"
           clearable
           @keyup.enter.native="handleQuery"
         />
@@ -79,10 +103,13 @@
 
     <el-table v-loading="loading" :data="studentList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="作业信息id" align="center" prop="homeworkId" />
-      <el-table-column label="学生id" align="center" prop="studentId" />
-      <el-table-column label="状态" align="center" prop="infoState" />
+      <el-table-column label="主键ID" align="center" prop="studentId" />
+      <el-table-column label="班级id" align="center" prop="classId" />
+      <el-table-column label="学生姓名" align="center" prop="studentName" />
+      <el-table-column label="手机号" align="center" prop="studentTel" />
+      <el-table-column label="邮箱" align="center" prop="studentEmail" />
+      <el-table-column label="学号" align="center" prop="studentNo" />
+      <el-table-column label="用户id" align="center" prop="userId" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -111,17 +138,26 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改学生作业对话框 -->
+    <!-- 添加或修改学生信息对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="作业信息id" prop="homeworkId">
-          <el-input v-model="form.homeworkId" placeholder="请输入作业信息id" />
+        <el-form-item label="班级id" prop="classId">
+          <el-input v-model="form.classId" placeholder="请输入班级id" />
         </el-form-item>
-        <el-form-item label="学生id" prop="studentId">
-          <el-input v-model="form.studentId" placeholder="请输入学生id" />
+        <el-form-item label="学生姓名" prop="studentName">
+          <el-input v-model="form.studentName" placeholder="请输入学生姓名" />
         </el-form-item>
-        <el-form-item label="状态" prop="infoState">
-          <el-input v-model="form.infoState" placeholder="请输入状态" />
+        <el-form-item label="手机号" prop="studentTel">
+          <el-input v-model="form.studentTel" placeholder="请输入手机号" />
+        </el-form-item>
+        <el-form-item label="邮箱" prop="studentEmail">
+          <el-input v-model="form.studentEmail" placeholder="请输入邮箱" />
+        </el-form-item>
+        <el-form-item label="学号" prop="studentNo">
+          <el-input v-model="form.studentNo" placeholder="请输入学号" />
+        </el-form-item>
+        <el-form-item label="用户id" prop="userId">
+          <el-input v-model="form.userId" placeholder="请输入用户id" />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -151,7 +187,7 @@ export default {
       showSearch: true,
       // 总条数
       total: 0,
-      // 学生作业表格数据
+      // 学生信息表格数据
       studentList: [],
       // 弹出层标题
       title: "",
@@ -161,9 +197,12 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-        homeworkId: null,
-        studentId: null,
-        infoState: null
+        classId: null,
+        studentName: null,
+        studentTel: null,
+        studentEmail: null,
+        studentNo: null,
+        userId: null
       },
       // 表单参数
       form: {},
@@ -176,7 +215,7 @@ export default {
     this.getList();
   },
   methods: {
-    /** 查询学生作业列表 */
+    /** 查询学生信息列表 */
     getList() {
       this.loading = true;
       listStudent(this.queryParams).then(response => {
@@ -193,10 +232,13 @@ export default {
     // 表单重置
     reset() {
       this.form = {
-        id: null,
-        homeworkId: null,
         studentId: null,
-        infoState: null
+        classId: null,
+        studentName: null,
+        studentTel: null,
+        studentEmail: null,
+        studentNo: null,
+        userId: null
       };
       this.resetForm("form");
     },
@@ -212,7 +254,7 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.id)
+      this.ids = selection.map(item => item.studentId)
       this.single = selection.length!==1
       this.multiple = !selection.length
     },
@@ -220,23 +262,23 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加学生作业";
+      this.title = "添加学生信息";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const id = row.id || this.ids
-      getStudent(id).then(response => {
+      const studentId = row.studentId || this.ids
+      getStudent(studentId).then(response => {
         this.form = response.data;
         this.open = true;
-        this.title = "修改学生作业";
+        this.title = "修改学生信息";
       });
     },
     /** 提交按钮 */
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          if (this.form.id != null) {
+          if (this.form.studentId != null) {
             updateStudent(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
@@ -254,9 +296,9 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除学生作业编号为"' + ids + '"的数据项？').then(function() {
-        return delStudent(ids);
+      const studentIds = row.studentId || this.ids;
+      this.$modal.confirm('是否确认删除学生信息编号为"' + studentIds + '"的数据项？').then(function() {
+        return delStudent(studentIds);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");

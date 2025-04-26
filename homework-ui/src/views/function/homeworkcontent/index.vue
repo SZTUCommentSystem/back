@@ -31,7 +31,7 @@
           icon="el-icon-plus"
           size="mini"
           @click="handleAdd"
-          v-hasPermi="['function:content:add']"
+          v-hasPermi="['function:homeworkcontent:add']"
         >新增</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -42,7 +42,7 @@
           size="mini"
           :disabled="single"
           @click="handleUpdate"
-          v-hasPermi="['function:content:edit']"
+          v-hasPermi="['function:homeworkcontent:edit']"
         >修改</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -53,7 +53,7 @@
           size="mini"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['function:content:remove']"
+          v-hasPermi="['function:homeworkcontent:remove']"
         >删除</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -63,13 +63,13 @@
           icon="el-icon-download"
           size="mini"
           @click="handleExport"
-          v-hasPermi="['function:content:export']"
+          v-hasPermi="['function:homeworkcontent:export']"
         >导出</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="contentList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="homeworkcontentList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="主键ID" align="center" prop="homeworkContentId" />
       <el-table-column label="课程id" align="center" prop="courseId" />
@@ -81,14 +81,14 @@
             type="text"
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
-            v-hasPermi="['function:content:edit']"
+            v-hasPermi="['function:homeworkcontent:edit']"
           >修改</el-button>
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
-            v-hasPermi="['function:content:remove']"
+            v-hasPermi="['function:homeworkcontent:remove']"
           >删除</el-button>
         </template>
       </el-table-column>
@@ -121,10 +121,10 @@
 </template>
 
 <script>
-import { listContent, getContent, delContent, addContent, updateContent } from "@/api/function/content";
+import { listHomeworkcontent, getHomeworkcontent, delHomeworkcontent, addHomeworkcontent, updateHomeworkcontent } from "@/api/function/homeworkcontent";
 
 export default {
-  name: "Content",
+  name: "Homeworkcontent",
   data() {
     return {
       // 遮罩层
@@ -140,7 +140,7 @@ export default {
       // 总条数
       total: 0,
       // 作业分类表格数据
-      contentList: [],
+      homeworkcontentList: [],
       // 弹出层标题
       title: "",
       // 是否显示弹出层
@@ -166,8 +166,8 @@ export default {
     /** 查询作业分类列表 */
     getList() {
       this.loading = true;
-      listContent(this.queryParams).then(response => {
-        this.contentList = response.rows;
+      listHomeworkcontent(this.queryParams).then(response => {
+        this.homeworkcontentList = response.rows;
         this.total = response.total;
         this.loading = false;
       });
@@ -212,7 +212,7 @@ export default {
     handleUpdate(row) {
       this.reset();
       const homeworkContentId = row.homeworkContentId || this.ids
-      getContent(homeworkContentId).then(response => {
+      getHomeworkcontent(homeworkContentId).then(response => {
         this.form = response.data;
         this.open = true;
         this.title = "修改作业分类";
@@ -223,13 +223,13 @@ export default {
       this.$refs["form"].validate(valid => {
         if (valid) {
           if (this.form.homeworkContentId != null) {
-            updateContent(this.form).then(response => {
+            updateHomeworkcontent(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addContent(this.form).then(response => {
+            addHomeworkcontent(this.form).then(response => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -242,7 +242,7 @@ export default {
     handleDelete(row) {
       const homeworkContentIds = row.homeworkContentId || this.ids;
       this.$modal.confirm('是否确认删除作业分类编号为"' + homeworkContentIds + '"的数据项？').then(function() {
-        return delContent(homeworkContentIds);
+        return delHomeworkcontent(homeworkContentIds);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
@@ -250,9 +250,9 @@ export default {
     },
     /** 导出按钮操作 */
     handleExport() {
-      this.download('function/content/export', {
+      this.download('function/homeworkcontent/export', {
         ...this.queryParams
-      }, `content_${new Date().getTime()}.xlsx`)
+      }, `homeworkcontent_${new Date().getTime()}.xlsx`)
     }
   }
 };

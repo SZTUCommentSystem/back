@@ -28,7 +28,7 @@ import com.homework.common.core.page.TableDataInfo;
  * @date 2025-04-26
  */
 @RestController
-@RequestMapping("/function/type")
+@RequestMapping("/function/topictype")
 public class BTopicTypeController extends BaseController
 {
     @Autowired
@@ -37,7 +37,7 @@ public class BTopicTypeController extends BaseController
     /**
      * 查询题目类型列表
      */
-    @PreAuthorize("@ss.hasPermi('function:type:list')")
+    @PreAuthorize("@ss.hasPermi('function:topictype:list')")
     @GetMapping("/list")
     public TableDataInfo list(BTopicType bTopicType)
     {
@@ -49,7 +49,7 @@ public class BTopicTypeController extends BaseController
     /**
      * 导出题目类型列表
      */
-    @PreAuthorize("@ss.hasPermi('function:type:export')")
+    @PreAuthorize("@ss.hasPermi('function:topictype:export')")
     @Log(title = "题目类型", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, BTopicType bTopicType)
@@ -62,7 +62,7 @@ public class BTopicTypeController extends BaseController
     /**
      * 获取题目类型详细信息
      */
-    @PreAuthorize("@ss.hasPermi('function:type:query')")
+    @PreAuthorize("@ss.hasPermi('function:topictype:query')")
     @GetMapping(value = "/{topicTypeId}")
     public AjaxResult getInfo(@PathVariable("topicTypeId") Long topicTypeId)
     {
@@ -72,7 +72,7 @@ public class BTopicTypeController extends BaseController
     /**
      * 新增题目类型
      */
-    @PreAuthorize("@ss.hasPermi('function:type:add')")
+    @PreAuthorize("@ss.hasPermi('function:topictype:add')")
     @Log(title = "题目类型", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody BTopicType bTopicType)
@@ -83,7 +83,7 @@ public class BTopicTypeController extends BaseController
     /**
      * 修改题目类型
      */
-    @PreAuthorize("@ss.hasPermi('function:type:edit')")
+    @PreAuthorize("@ss.hasPermi('function:topictype:edit')")
     @Log(title = "题目类型", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody BTopicType bTopicType)
@@ -94,7 +94,7 @@ public class BTopicTypeController extends BaseController
     /**
      * 删除题目类型
      */
-    @PreAuthorize("@ss.hasPermi('function:type:remove')")
+    @PreAuthorize("@ss.hasPermi('function:topictype:remove')")
     @Log(title = "题目类型", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{topicTypeIds}")
     public AjaxResult remove(@PathVariable Long[] topicTypeIds)
