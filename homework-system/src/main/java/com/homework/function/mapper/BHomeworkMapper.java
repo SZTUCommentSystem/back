@@ -28,6 +28,13 @@ public interface BHomeworkMapper
     public List<BHomework> selectBHomeworkList(BHomework bHomework);
 
     /**
+     *
+     * @param homeworkContentId
+     * @return
+     */
+    public List<BHomework> selectBHomeworkListByHomeworkContentId(Long homeworkContentId);
+
+    /**
      * 新增作业信息
      * 
      * @param bHomework 作业信息

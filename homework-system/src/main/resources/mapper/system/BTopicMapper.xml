@@ -31,7 +31,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="topicInfo != null  and topicInfo != ''"> and topic_info = #{topicInfo}</if>
         </where>
     </select>
-    
+
+    <select id="selectBTopicListByTopicIds" parameterType="String" resultMap="BTopicResult">
+        <include refid="selectBTopicVo"/>
+        <where>
+            <if test="topicIds != null "> and topic_id in (#{topicIds})</if>
+        </where>
+    </select>
+
     <select id="selectBTopicByTopicId" parameterType="Long" resultMap="BTopicResult">
         <include refid="selectBTopicVo"/>
         where topic_id = #{topicId}

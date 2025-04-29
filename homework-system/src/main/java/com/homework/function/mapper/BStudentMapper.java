@@ -28,6 +28,13 @@ public interface BStudentMapper
     public List<BStudent> selectBStudentList(BStudent bStudent);
 
     /**
+     *
+     * @param classIds
+     * @return
+     */
+    public List<BStudent> selectBStudentListByClassIds(String classIds);
+
+    /**
      * 新增学生信息
      * 
      * @param bStudent 学生信息

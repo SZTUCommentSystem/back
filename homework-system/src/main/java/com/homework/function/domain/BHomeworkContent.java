@@ -5,6 +5,9 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import com.homework.common.annotation.Excel;
 import com.homework.common.core.domain.BaseEntity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * 作业分类对象 b_homework_content
  * 
@@ -26,7 +29,17 @@ public class BHomeworkContent extends BaseEntity
     @Excel(name = "作业分类名称")
     private String homeworkContentName;
 
-    public void setHomeworkContentId(Long homeworkContentId) 
+    List<BHomework> homeworkList = new ArrayList<BHomework>();
+
+    public List<BHomework> getHomeworkList() {
+        return homeworkList;
+    }
+
+    public void setHomeworkList(List<BHomework> homeworkList) {
+        this.homeworkList = homeworkList;
+    }
+
+    public void setHomeworkContentId(Long homeworkContentId)
     {
         this.homeworkContentId = homeworkContentId;
     }

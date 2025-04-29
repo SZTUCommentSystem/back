@@ -1,6 +1,8 @@
 package com.homework.function.service.impl;
 
 import java.util.List;
+
+import com.homework.function.mapper.BHomeworkMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.homework.function.mapper.BHomeworkContentMapper;
@@ -31,6 +33,8 @@ public class BHomeworkContentServiceImpl implements IBHomeworkContentService
         return bHomeworkContentMapper.selectBHomeworkContentByHomeworkContentId(homeworkContentId);
     }
 
+    @Autowired
+    private BHomeworkMapper bHomeworkMapper;
     /**
      * 查询作业分类列表
      * 
@@ -40,6 +44,10 @@ public class BHomeworkContentServiceImpl implements IBHomeworkContentService
     @Override
     public List<BHomeworkContent> selectBHomeworkContentList(BHomeworkContent bHomeworkContent)
     {
+        List<BHomeworkContent> bHomeworkContents = bHomeworkContentMapper.selectBHomeworkContentList(bHomeworkContent);
+        for (BHomeworkContent homeworkContent:bHomeworkContents) {
+            homeworkContent.setHomeworkList(bHomeworkMapper.selectBHomeworkListByHomeworkContentId(homeworkContent.getHomeworkContentId()));
+        }
         return bHomeworkContentMapper.selectBHomeworkContentList(bHomeworkContent);
     }
 

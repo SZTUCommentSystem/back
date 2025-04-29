@@ -58,4 +58,11 @@ public interface IBHomeworkService
      * @return 结果
      */
     public int deleteBHomeworkByHomeworkId(Long homeworkId);
+
+    /**
+     * 发布作业
+     * @param bHomework
+     */
+    public void release(BHomework bHomework);
+
 }

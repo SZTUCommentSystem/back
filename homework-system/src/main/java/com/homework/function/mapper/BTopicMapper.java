@@ -28,6 +28,13 @@ public interface BTopicMapper
     public List<BTopic> selectBTopicList(BTopic bTopic);
 
     /**
+     *
+     * @param topicIds
+     * @return
+     */
+    public List<BTopic> selectBTopicListByTopicIds(String topicIds);
+
+    /**
      * 新增题库信息
      * 
      * @param bTopic 题库信息

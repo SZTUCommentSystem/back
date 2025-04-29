@@ -47,6 +47,18 @@ public class BHomeworkController extends BaseController
     }
 
     /**
+     * 发布作业
+     * @param bHomework
+     * @return
+     */
+    @GetMapping("/release")
+    public AjaxResult release(BHomework bHomework)
+    {
+        bHomeworkService.release(bHomework);
+        return success();
+    }
+
+    /**
      * 导出作业信息列表
      */
     @PreAuthorize("@ss.hasPermi('function:homework:export')")

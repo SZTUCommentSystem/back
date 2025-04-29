@@ -33,7 +33,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="userId != null "> and user_id = #{userId}</if>
         </where>
     </select>
-    
+
+    <select id="selectBHomeworkListByHomeworkContentId" parameterType="Long" resultMap="BHomeworkResult">
+        <include refid="selectBHomeworkVo"/>
+        <where>
+            <if test="homeworkContentId != null "> and homework_content_id = #{homeworkContentId}</if>
+        </where>
+    </select>
+
+
     <select id="selectBHomeworkByHomeworkId" parameterType="Long" resultMap="BHomeworkResult">
         <include refid="selectBHomeworkVo"/>
         where homework_id = #{homeworkId}

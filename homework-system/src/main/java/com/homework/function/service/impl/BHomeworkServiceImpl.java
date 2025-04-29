@@ -1,10 +1,11 @@
 package com.homework.function.service.impl;
 
 import java.util.List;
+
+import com.homework.function.domain.*;
+import com.homework.function.mapper.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.homework.function.mapper.BHomeworkMapper;
-import com.homework.function.domain.BHomework;
 import com.homework.function.service.IBHomeworkService;
 
 /**
@@ -90,4 +91,43 @@ public class BHomeworkServiceImpl implements IBHomeworkService
     {
         return bHomeworkMapper.deleteBHomeworkByHomeworkId(homeworkId);
     }
+
+    @Autowired
+    private BStudentMapper bStudentMapper;
+
+    @Autowired
+    private BTopicMapper bTopicMapper;
+
+    @Autowired
+    private BHomeworkStudentMapper bHomeworkStudentMapper;
+
+    @Autowired
+    private BTopicStudentMapper bTopicStudentMapper;
+
+    /**
+     * 发布作业
+     * @param bHomework
+     */
+    @Override
+    public void release(BHomework bHomework){
+        List<BStudent> bStudents = bStudentMapper.selectBStudentListByClassIds(bHomework.getClassIds());
+        List<BTopic> bTopics = bTopicMapper.selectBTopicListByTopicIds(bHomework.getTopicIds());
+        for (BStudent student:bStudents) {
+            BHomeworkStudent bHomeworkStudent = new BHomeworkStudent();
+            bHomeworkStudent.setHomeworkId(bHomework.getHomeworkId());
+            bHomeworkStudent.setStudentId(student.getStudentId());
+            bHomeworkStudent.setInfoState("已发布");
+            bHomeworkStudentMapper.insertBHomeworkStudent(bHomeworkStudent);
+            for (BTopic topic:bTopics) {
+                BTopicStudent bTopicStudent = new BTopicStudent();
+                bTopicStudent.setHomeworkStudentId(bHomeworkStudent.getId());
+                bTopicStudent.setStudentId(student.getStudentId());
+                bTopicStudent.setInfoState("已发布");
+                bTopicStudent.setTopicId(topic.getTopicId());
+                bTopicStudentMapper.insertBTopicStudent(bTopicStudent);
+            }
+        }
+    }
+
+
 }
