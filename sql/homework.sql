@@ -1,7 +1,8 @@
 drop table if exists b_course;
 CREATE TABLE b_course (
     course_id BIGINT AUTO_INCREMENT PRIMARY KEY  COMMENT '主键ID',
-    course_name varchar(255) comment '课程名称'
+    course_name varchar(255) comment '课程名称',
+    user_id BIGINT comment '用户id'
 )COMMENT '课程';
 
 drop table if exists b_chapter;
@@ -57,7 +58,7 @@ CREATE TABLE b_topic (
 drop table if exists b_class;
 CREATE TABLE b_class (
     class_id BIGINT AUTO_INCREMENT PRIMARY KEY  COMMENT '主键ID',
-    course_id BIGINT comment '课程id',
+    course_ids varchar(255) comment '课程ids',-----------------------------------------------------------------------------------
     class_name varchar(255) comment '班级名称',
     class_state varchar(50) comment '班级状态',
     last_time datetime comment '最近作业截止时间',
