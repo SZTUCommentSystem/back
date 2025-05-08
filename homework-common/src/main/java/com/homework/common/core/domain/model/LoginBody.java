@@ -11,6 +11,7 @@ public class LoginBody
      * 用户名
      */
     private String username;
+    private String isteacher;
 
     /**
      * 用户密码
@@ -26,6 +27,14 @@ public class LoginBody
      * 唯一标识
      */
     private String uuid;
+
+    public String getIsteacher() {
+        return isteacher;
+    }
+
+    public void setIsteacher(String isteacher) {
+        this.isteacher = isteacher;
+    }
 
     public String getUsername()
     {

@@ -2,6 +2,15 @@
   <div class="register">
     <el-form ref="registerForm" :model="registerForm" :rules="registerRules" class="register-form">
       <h3 class="title">若依后台管理系统</h3>
+
+      <el-form-item prop="isteacher">
+        <el-select v-model="registerForm.isteacher" placeholder="类型">
+          <svg-icon slot="prefix" icon-class="user" class="el-input__icon input-icon" />
+          <el-option label="教师" :value="1"></el-option>
+          <el-option label="学生" :value="0"></el-option>
+        </el-select>
+      </el-form-item>
+
       <el-form-item prop="username">
         <el-input v-model="registerForm.username" type="text" auto-complete="off" placeholder="账号">
           <svg-icon slot="prefix" icon-class="user" class="el-input__icon input-icon" />
@@ -86,6 +95,7 @@ export default {
         password: "",
         confirmPassword: "",
         code: "",
+        isteacher: "",
         uuid: ""
       },
       registerRules: {
@@ -102,7 +112,8 @@ export default {
           { required: true, trigger: "blur", message: "请再次输入您的密码" },
           { required: true, validator: equalToPassword, trigger: "blur" }
         ],
-        code: [{ required: true, trigger: "change", message: "请输入验证码" }]
+        code: [{ required: true, trigger: "change", message: "请输入验证码" }],
+        isteacher:[{ required: true, trigger: "change", message: "选择身份" }]
       },
       loading: false,
       captchaEnabled: true
