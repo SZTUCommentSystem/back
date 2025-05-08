@@ -2,7 +2,7 @@ drop table if exists b_course;
 CREATE TABLE b_course (
     course_id BIGINT AUTO_INCREMENT PRIMARY KEY  COMMENT '主键ID',
     course_name varchar(255) comment '课程名称',
-    user_id BIGINT comment '用户id'
+    user_id BIGINT comment '教师用户id'
 )COMMENT '课程';
 
 drop table if exists b_chapter;
@@ -73,7 +73,7 @@ CREATE TABLE b_student (
     student_tel varchar(255) comment '手机号',
     student_email varchar(255) comment '邮箱',
     student_no varchar(255) comment '学号',
-    user_id BIGINT comment '用户id'
+    user_id BIGINT comment '学生用户id'
 )COMMENT '学生信息';
 
  -- 作业可以发布班级  截至操作 删除

@@ -1,5 +1,7 @@
 package com.homework.framework.web.service;
 
+import com.homework.function.domain.BStudent;
+import com.homework.function.mapper.BStudentMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import com.homework.common.constant.CacheConstants;
@@ -35,6 +37,8 @@ public class SysRegisterService
     @Autowired
     private RedisCache redisCache;
 
+    @Autowired
+    private BStudentMapper studentMapper;
     /**
      * 注册
      */
@@ -84,6 +88,13 @@ public class SysRegisterService
             }
             else
             {
+                if(sysUser.getIsteacher().equals("0")) {
+                    BStudent bStudent = new BStudent();
+                    bStudent.setUserId(sysUser.getUserId());
+                    bStudent.setStudentName(sysUser.getUserName());
+                    studentMapper.insertBStudent(bStudent);
+                }
+
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.REGISTER, MessageUtils.message("user.register.success")));
             }
         }

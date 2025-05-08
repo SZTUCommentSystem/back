@@ -29,6 +29,8 @@ public class SysUser extends BaseEntity
     @Excel(name = "部门编号", type = Type.IMPORT)
     private Long deptId;
 
+    private String isteacher;
+
     /** 用户账号 */
     @Excel(name = "登录名称")
     private String userName;
@@ -69,6 +71,14 @@ public class SysUser extends BaseEntity
     /** 最后登录时间 */
     @Excel(name = "最后登录时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss", type = Type.EXPORT)
     private Date loginDate;
+
+    public String getIsteacher() {
+        return isteacher;
+    }
+
+    public void setIsteacher(String isteacher) {
+        this.isteacher = isteacher;
+    }
 
     /** 部门对象 */
     @Excels({
