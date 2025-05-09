@@ -7,15 +7,18 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="BCourse" id="BCourseResult">
         <result property="courseId"    column="course_id"    />
         <result property="courseName"    column="course_name"    />
+        <result property="userId"    column="user_id"    />
+
     </resultMap>
 
     <sql id="selectBCourseVo">
-        select course_id, course_name from b_course
+        select course_id,user_id, course_name from b_course
     </sql>
 
     <select id="selectBCourseList" parameterType="BCourse" resultMap="BCourseResult">
         <include refid="selectBCourseVo"/>
-        <where>  
+        <where>
+            <if test="userId != null "> and user_id = #{userId}</if>
             <if test="courseName != null  and courseName != ''"> and course_name like concat('%', #{courseName}, '%')</if>
         </where>
     </select>
@@ -29,9 +32,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         insert into b_course
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="courseName != null">course_name,</if>
+            <if test="userId != null">user_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="courseName != null">#{courseName},</if>
+            <if test="userId != null">#{userId},</if>
          </trim>
     </insert>
 
@@ -39,6 +44,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update b_course
         <trim prefix="SET" suffixOverrides=",">
             <if test="courseName != null">course_name = #{courseName},</if>
+            <if test="userId != null">user_id = #{userId},</if>
         </trim>
         where course_id = #{courseId}
     </update>
