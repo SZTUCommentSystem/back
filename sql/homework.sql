@@ -33,6 +33,7 @@ drop table if exists b_comment_type;
 CREATE TABLE b_comment_type (
     comment_type_id BIGINT AUTO_INCREMENT PRIMARY KEY  COMMENT '主键ID',
     course_id BIGINT comment '课程id',
+    parent_id BIGINT comment '上级id',
     comment_type_name varchar(255) comment '评语类型名称'
 )COMMENT '评语类型';
 
@@ -50,15 +51,26 @@ CREATE TABLE b_topic (
     topic_type_id BIGINT comment '题目类型',
     topic_title varchar(20) comment '题目标题',
     label_ids varchar(255) comment '标签ids',
-    comment_ids varchar(255) comment '评语ids',
+    topic_score varchar(10) comment '题目分数',
     topic_urls varchar(500) comment '图片',
-    topic_info varchar(500) comment '题目叙述'
+    topic_info varchar(500) comment '题目叙述',
+    topic_answer_urls varchar(500) comment '题目答案图片',
+    topic_answer_info varchar(500) comment '题目答案信息'
 )COMMENT '题库信息';
+
+-- 批语 绑定 题目信息 ====================================
+drop table if exists b_topic_comment;
+CREATE TABLE b_topic_comment (
+    topic_id BIGINT comment '题库id',
+    comment_id BIGINT comment '评语id',
+    weight_num varchar(20) comment '权重数值'
+)COMMENT '题目评语中间表';
+
 
 drop table if exists b_class;
 CREATE TABLE b_class (
     class_id BIGINT AUTO_INCREMENT PRIMARY KEY  COMMENT '主键ID',
-    course_ids varchar(255) comment '课程ids',-----------------------------------------------------------------------------------
+    course_id varchar(255) comment '课程id',
     class_name varchar(255) comment '班级名称',
     class_state varchar(50) comment '班级状态',
     last_time datetime comment '最近作业截止时间',
@@ -68,13 +80,19 @@ CREATE TABLE b_class (
 drop table if exists b_student;
 CREATE TABLE b_student (
     student_id BIGINT AUTO_INCREMENT PRIMARY KEY  COMMENT '主键ID',
-    class_id BIGINT comment '班级id',
     student_name varchar(255) comment '学生姓名',
     student_tel varchar(255) comment '手机号',
     student_email varchar(255) comment '邮箱',
     student_no varchar(255) comment '学号',
     user_id BIGINT comment '学生用户id'
 )COMMENT '学生信息';
+
+-- 学生班级 多对多   ===============================================================
+drop table if exists b_student_class;
+CREATE TABLE b_student_class (
+    student_id BIGINT  COMMENT '学生id',
+    class_id BIGINT  COMMENT '班级id'
+)COMMENT '学生班级信息';
 
  -- 作业可以发布班级  截至操作 删除
 drop table if exists b_homework_content;
@@ -117,7 +135,14 @@ CREATE TABLE b_topic_student (
     info_correct varchar(255) comment '批改信息'
 )COMMENT '学生作业题目';
 
-
+-- 作业题目批改标语 =============================================================================
+drop table if exists b_topic_student_teacher;
+CREATE TABLE b_topic_student_teacher (
+    topic_student_id BIGINT comment '学生作业题目id',
+    topic_id BIGINT comment '题目id',
+    comment_id BIGINT comment '评语id',
+    weight_num varchar(20) comment '权重数值'
+)COMMENT '作业题目批改标语';
 
 
 
