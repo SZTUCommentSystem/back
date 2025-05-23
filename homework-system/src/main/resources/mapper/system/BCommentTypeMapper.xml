@@ -8,10 +8,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="commentTypeId"    column="comment_type_id"    />
         <result property="courseId"    column="course_id"    />
         <result property="commentTypeName"    column="comment_type_name"    />
+        <result property="parentId"    column="parent_id"    />
     </resultMap>
 
     <sql id="selectBCommentTypeVo">
-        select comment_type_id, course_id, comment_type_name from b_comment_type
+        select comment_type_id, parent_id,course_id, comment_type_name from b_comment_type
     </sql>
 
     <select id="selectBCommentTypeList" parameterType="BCommentType" resultMap="BCommentTypeResult">
@@ -32,10 +33,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="courseId != null">course_id,</if>
             <if test="commentTypeName != null">comment_type_name,</if>
+            <if test="parentId != null">parent_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="courseId != null">#{courseId},</if>
             <if test="commentTypeName != null">#{commentTypeName},</if>
+            <if test="parentId != null">#{parentId},</if>
          </trim>
     </insert>
 
@@ -44,6 +47,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="SET" suffixOverrides=",">
             <if test="courseId != null">course_id = #{courseId},</if>
             <if test="commentTypeName != null">comment_type_name = #{commentTypeName},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
         </trim>
         where comment_type_id = #{commentTypeId}
     </update>

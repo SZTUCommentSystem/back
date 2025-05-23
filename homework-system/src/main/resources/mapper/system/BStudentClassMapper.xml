@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BStudentClassMapper">
+    
+    <resultMap type="BStudentClass" id="BStudentClassResult">
+        <result property="studentId"    column="student_id"    />
+        <result property="classId"    column="class_id"    />
+    </resultMap>
+
+    <sql id="selectBStudentClassVo">
+        select student_id, class_id from b_student_class
+    </sql>
+
+    <select id="selectBStudentClassList" parameterType="BStudentClass" resultMap="BStudentClassResult">
+        <include refid="selectBStudentClassVo"/>
+        <where>  
+            <if test="studentId != null "> and student_id = #{studentId}</if>
+            <if test="classId != null "> and class_id = #{classId}</if>
+        </where>
+    </select>
+    
+    <select id="selectBStudentClassByStudentId" parameterType="Long" resultMap="BStudentClassResult">
+        <include refid="selectBStudentClassVo"/>
+        where student_id = #{studentId}
+    </select>
+        
+    <insert id="insertBStudentClass" parameterType="BStudentClass">
+        insert into b_student_class
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="studentId != null">student_id,</if>
+            <if test="classId != null">class_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="studentId != null">#{studentId},</if>
+            <if test="classId != null">#{classId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBStudentClass" parameterType="BStudentClass">
+        update b_student_class
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="classId != null">class_id = #{classId},</if>
+        </trim>
+        where student_id = #{studentId}
+    </update>
+
+    <delete id="deleteBStudentClassByStudentId" parameterType="Long">
+        delete from b_student_class where student_id = #{studentId}
+    </delete>
+
+    <delete id="deleteBStudentClassByStudentIds" parameterType="String">
+        delete from b_student_class where student_id in 
+        <foreach item="studentId" collection="array" open="(" separator="," close=")">
+            #{studentId}
+        </foreach>
+    </delete>
+</mapper>

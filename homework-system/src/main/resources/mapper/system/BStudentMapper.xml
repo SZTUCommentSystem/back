@@ -6,7 +6,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     
     <resultMap type="BStudent" id="BStudentResult">
         <result property="studentId"    column="student_id"    />
-        <result property="classId"    column="class_id"    />
         <result property="studentName"    column="student_name"    />
         <result property="studentTel"    column="student_tel"    />
         <result property="studentEmail"    column="student_email"    />
@@ -15,13 +14,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectBStudentVo">
-        select student_id, class_id, student_name, student_tel, student_email, student_no, user_id from b_student
+        select student_id, student_name, student_tel, student_email, student_no, user_id from b_student
     </sql>
 
     <select id="selectBStudentList" parameterType="BStudent" resultMap="BStudentResult">
         <include refid="selectBStudentVo"/>
-        <where>  
-            <if test="classId != null "> and class_id = #{classId}</if>
+        <where>
             <if test="studentName != null  and studentName != ''"> and student_name like concat('%', #{studentName}, '%')</if>
             <if test="studentTel != null  and studentTel != ''"> and student_tel = #{studentTel}</if>
             <if test="studentEmail != null  and studentEmail != ''"> and student_email = #{studentEmail}</if>
@@ -45,7 +43,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <insert id="insertBStudent" parameterType="BStudent" useGeneratedKeys="true" keyProperty="studentId">
         insert into b_student
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="classId != null">class_id,</if>
             <if test="studentName != null">student_name,</if>
             <if test="studentTel != null">student_tel,</if>
             <if test="studentEmail != null">student_email,</if>
@@ -53,7 +50,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="userId != null">user_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="classId != null">#{classId},</if>
             <if test="studentName != null">#{studentName},</if>
             <if test="studentTel != null">#{studentTel},</if>
             <if test="studentEmail != null">#{studentEmail},</if>
@@ -65,7 +61,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateBStudent" parameterType="BStudent">
         update b_student
         <trim prefix="SET" suffixOverrides=",">
-            <if test="classId != null">class_id = #{classId},</if>
             <if test="studentName != null">student_name = #{studentName},</if>
             <if test="studentTel != null">student_tel = #{studentTel},</if>
             <if test="studentEmail != null">student_email = #{studentEmail},</if>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BTopicCommentMapper">
+    
+    <resultMap type="BTopicComment" id="BTopicCommentResult">
+        <result property="topicId"    column="topic_id"    />
+        <result property="commentId"    column="comment_id"    />
+        <result property="weightNum"    column="weight_num"    />
+    </resultMap>
+
+    <sql id="selectBTopicCommentVo">
+        select topic_id, comment_id, weight_num from b_topic_comment
+    </sql>
+
+    <select id="selectBTopicCommentList" parameterType="BTopicComment" resultMap="BTopicCommentResult">
+        <include refid="selectBTopicCommentVo"/>
+        <where>  
+            <if test="topicId != null "> and topic_id = #{topicId}</if>
+            <if test="commentId != null "> and comment_id = #{commentId}</if>
+            <if test="weightNum != null  and weightNum != ''"> and weight_num = #{weightNum}</if>
+        </where>
+    </select>
+    
+    <select id="selectBTopicCommentByTopicId" parameterType="Long" resultMap="BTopicCommentResult">
+        <include refid="selectBTopicCommentVo"/>
+        where topic_id = #{topicId}
+    </select>
+        
+    <insert id="insertBTopicComment" parameterType="BTopicComment">
+        insert into b_topic_comment
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="topicId != null">topic_id,</if>
+            <if test="commentId != null">comment_id,</if>
+            <if test="weightNum != null">weight_num,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="topicId != null">#{topicId},</if>
+            <if test="commentId != null">#{commentId},</if>
+            <if test="weightNum != null">#{weightNum},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBTopicComment" parameterType="BTopicComment">
+        update b_topic_comment
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="commentId != null">comment_id = #{commentId},</if>
+            <if test="weightNum != null">weight_num = #{weightNum},</if>
+        </trim>
+        where topic_id = #{topicId}
+    </update>
+
+    <delete id="deleteBTopicCommentByTopicId" parameterType="Long">
+        delete from b_topic_comment where topic_id = #{topicId}
+    </delete>
+
+    <delete id="deleteBTopicCommentByTopicIds" parameterType="String">
+        delete from b_topic_comment where topic_id in 
+        <foreach item="topicId" collection="array" open="(" separator="," close=")">
+            #{topicId}
+        </foreach>
+    </delete>
+</mapper>

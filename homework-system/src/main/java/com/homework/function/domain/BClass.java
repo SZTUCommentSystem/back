@@ -22,7 +22,7 @@ public class BClass extends BaseEntity
 
     /** 课程id */
     @Excel(name = "课程id")
-    private String courseIds;
+    private String courseId;
 
     /** 班级名称 */
     @Excel(name = "班级名称")
@@ -51,12 +51,12 @@ public class BClass extends BaseEntity
         return classId;
     }
 
-    public String getCourseIds() {
-        return courseIds;
+    public String getCourseId() {
+        return courseId;
     }
 
-    public void setCourseIds(String courseIds) {
-        this.courseIds = courseIds;
+    public void setCourseId(String courseId) {
+        this.courseId = courseId;
     }
 
     public void setClassName(String className)
@@ -100,7 +100,7 @@ public class BClass extends BaseEntity
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("classId", getClassId())
-            .append("courseIds", getCourseIds())
+            .append("courseId", getCourseId())
             .append("className", getClassName())
             .append("classState", getClassState())
             .append("lastTime", getLastTime())

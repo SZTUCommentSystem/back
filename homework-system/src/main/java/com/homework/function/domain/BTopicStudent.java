@@ -46,7 +46,17 @@ public class BTopicStudent extends BaseEntity
     @Excel(name = "批改信息")
     private String infoCorrect;
 
-    public void setId(Long id) 
+    private String answerUrls;
+
+    public String getAnswerUrls() {
+        return answerUrls;
+    }
+
+    public void setAnswerUrls(String answerUrls) {
+        this.answerUrls = answerUrls;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }

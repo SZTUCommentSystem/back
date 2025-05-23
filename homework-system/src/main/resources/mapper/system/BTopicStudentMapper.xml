@@ -13,10 +13,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="answerInfo"    column="answer_info"    />
         <result property="infoNum"    column="info_num"    />
         <result property="infoCorrect"    column="info_correct"    />
+        <result property="answerUrls"    column="answer_urls"    />
+
     </resultMap>
 
     <sql id="selectBTopicStudentVo">
-        select id, homework_student_id, student_id, info_state, topic_id, answer_info, info_num, info_correct from b_topic_student
+        select id, homework_student_id,answer_urls, student_id, info_state, topic_id, answer_info, info_num, info_correct from b_topic_student
     </sql>
 
     <select id="selectBTopicStudentList" parameterType="BTopicStudent" resultMap="BTopicStudentResult">
@@ -47,6 +49,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="answerInfo != null">answer_info,</if>
             <if test="infoNum != null">info_num,</if>
             <if test="infoCorrect != null">info_correct,</if>
+            <if test="answerUrls != null">answer_urls,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="homeworkStudentId != null">#{homeworkStudentId},</if>
@@ -56,6 +59,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="answerInfo != null">#{answerInfo},</if>
             <if test="infoNum != null">#{infoNum},</if>
             <if test="infoCorrect != null">#{infoCorrect},</if>
+            <if test="answerUrls != null">#{answerUrls},</if>
          </trim>
     </insert>
 
@@ -69,6 +73,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="answerInfo != null">answer_info = #{answerInfo},</if>
             <if test="infoNum != null">info_num = #{infoNum},</if>
             <if test="infoCorrect != null">info_correct = #{infoCorrect},</if>
+            <if test="answerUrls != null">answer_urls = #{answerUrls},</if>
         </trim>
         where id = #{id}
     </update>

@@ -22,6 +22,10 @@ public class BCommentType extends BaseEntity
     @Excel(name = "课程id")
     private Long courseId;
 
+    /** 上级章节id */
+    @Excel(name = "上级id")
+    private Long parentId;
+
     /** 评语类型名称 */
     @Excel(name = "评语类型名称")
     private String commentTypeName;
@@ -52,6 +56,14 @@ public class BCommentType extends BaseEntity
     public String getCommentTypeName() 
     {
         return commentTypeName;
+    }
+
+    public Long getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(Long parentId) {
+        this.parentId = parentId;
     }
 
     @Override

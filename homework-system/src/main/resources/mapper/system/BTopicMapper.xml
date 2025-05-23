@@ -13,10 +13,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="commentIds"    column="comment_ids"    />
         <result property="topicUrls"    column="topic_urls"    />
         <result property="topicInfo"    column="topic_info"    />
+        <result property="topicAnswerUrls"    column="topic_answer_urls"    />
+        <result property="topicAnswerInfo"    column="topic_answer_info"    />
     </resultMap>
 
     <sql id="selectBTopicVo">
-        select topic_id, course_id, topic_type_id, topic_title, label_ids, comment_ids, topic_urls, topic_info from b_topic
+        select topic_id, course_id,topic_answer_urls,topic_answer_info, topic_type_id, topic_title,
+               label_ids, comment_ids, topic_urls, topic_info
+        from b_topic
     </sql>
 
     <select id="selectBTopicList" parameterType="BTopic" resultMap="BTopicResult">
@@ -54,6 +58,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="commentIds != null">comment_ids,</if>
             <if test="topicUrls != null">topic_urls,</if>
             <if test="topicInfo != null">topic_info,</if>
+
+            <if test="topicAnswerUrls != null">topic_answer_urls,</if>
+            <if test="topicAnswerInfo != null">topic_answer_info,</if>
+
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="courseId != null">#{courseId},</if>
@@ -63,6 +71,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="commentIds != null">#{commentIds},</if>
             <if test="topicUrls != null">#{topicUrls},</if>
             <if test="topicInfo != null">#{topicInfo},</if>
+
+            <if test="topicAnswerUrls != null">#{topicAnswerUrls},</if>
+            <if test="topicAnswerInfo != null">#{topicAnswerInfo},</if>
          </trim>
     </insert>
 
@@ -76,6 +87,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="commentIds != null">comment_ids = #{commentIds},</if>
             <if test="topicUrls != null">topic_urls = #{topicUrls},</if>
             <if test="topicInfo != null">topic_info = #{topicInfo},</if>
+
+            <if test="topicAnswerUrls != null">topic_answer_urls = #{topicAnswerUrls},</if>
+            <if test="topicAnswerInfo != null">topic_answer_info = #{topicAnswerInfo},</if>
+
         </trim>
         where topic_id = #{topicId}
     </update>

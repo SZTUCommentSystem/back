@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homework.function.mapper.BTopicStudentTeacherMapper">
+    
+    <resultMap type="BTopicStudentTeacher" id="BTopicStudentTeacherResult">
+        <result property="topicStudentId"    column="topic_student_id"    />
+        <result property="topicId"    column="topic_id"    />
+        <result property="commentId"    column="comment_id"    />
+        <result property="weightNum"    column="weight_num"    />
+    </resultMap>
+
+    <sql id="selectBTopicStudentTeacherVo">
+        select topic_student_id, topic_id, comment_id, weight_num from b_topic_student_teacher
+    </sql>
+
+    <select id="selectBTopicStudentTeacherList" parameterType="BTopicStudentTeacher" resultMap="BTopicStudentTeacherResult">
+        <include refid="selectBTopicStudentTeacherVo"/>
+        <where>  
+            <if test="topicStudentId != null "> and topic_student_id = #{topicStudentId}</if>
+            <if test="topicId != null "> and topic_id = #{topicId}</if>
+            <if test="commentId != null "> and comment_id = #{commentId}</if>
+            <if test="weightNum != null  and weightNum != ''"> and weight_num = #{weightNum}</if>
+        </where>
+    </select>
+    
+    <select id="selectBTopicStudentTeacherByTopicStudentId" parameterType="Long" resultMap="BTopicStudentTeacherResult">
+        <include refid="selectBTopicStudentTeacherVo"/>
+        where topic_student_id = #{topicStudentId}
+    </select>
+        
+    <insert id="insertBTopicStudentTeacher" parameterType="BTopicStudentTeacher">
+        insert into b_topic_student_teacher
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="topicStudentId != null">topic_student_id,</if>
+            <if test="topicId != null">topic_id,</if>
+            <if test="commentId != null">comment_id,</if>
+            <if test="weightNum != null">weight_num,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="topicStudentId != null">#{topicStudentId},</if>
+            <if test="topicId != null">#{topicId},</if>
+            <if test="commentId != null">#{commentId},</if>
+            <if test="weightNum != null">#{weightNum},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBTopicStudentTeacher" parameterType="BTopicStudentTeacher">
+        update b_topic_student_teacher
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="topicId != null">topic_id = #{topicId},</if>
+            <if test="commentId != null">comment_id = #{commentId},</if>
+            <if test="weightNum != null">weight_num = #{weightNum},</if>
+        </trim>
+        where topic_student_id = #{topicStudentId}
+    </update>
+
+    <delete id="deleteBTopicStudentTeacherByTopicStudentId" parameterType="Long">
+        delete from b_topic_student_teacher where topic_student_id = #{topicStudentId}
+    </delete>
+
+    <delete id="deleteBTopicStudentTeacherByTopicStudentIds" parameterType="String">
+        delete from b_topic_student_teacher where topic_student_id in 
+        <foreach item="topicStudentId" collection="array" open="(" separator="," close=")">
+            #{topicStudentId}
+        </foreach>
+    </delete>
+</mapper>

@@ -46,6 +46,9 @@ public class BTopic extends BaseEntity
     @Excel(name = "题目叙述")
     private String topicInfo;
 
+    private String topicAnswerUrls;
+    private String topicAnswerInfo;
+
     public void setTopicId(Long topicId) 
     {
         this.topicId = topicId;
@@ -117,6 +120,22 @@ public class BTopic extends BaseEntity
     public String getTopicInfo() 
     {
         return topicInfo;
+    }
+
+    public String getTopicAnswerUrls() {
+        return topicAnswerUrls;
+    }
+
+    public void setTopicAnswerUrls(String topicAnswerUrls) {
+        this.topicAnswerUrls = topicAnswerUrls;
+    }
+
+    public String getTopicAnswerInfo() {
+        return topicAnswerInfo;
+    }
+
+    public void setTopicAnswerInfo(String topicAnswerInfo) {
+        this.topicAnswerInfo = topicAnswerInfo;
     }
 
     @Override
