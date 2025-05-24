@@ -29,10 +29,19 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </select>
 
     <select id="selectBStudentListByClassIds" parameterType="String" resultMap="BStudentResult">
-        <include refid="selectBStudentVo"/>
-        <where>
-            <if test="classIds != null "> and class_id in (#{classId})</if>
-        </where>
+        SELECT
+            s.student_id,
+            s.student_name,
+            s.student_tel,
+            s.student_email,
+            s.student_no,
+            s.user_id
+        FROM
+            b_student s
+                INNER JOIN
+            b_student_class sc ON s.student_id = sc.student_id
+        WHERE
+            FIND_IN_SET(sc.class_id, #{classIds})
     </select>
 
     <select id="selectBStudentByStudentId" parameterType="Long" resultMap="BStudentResult">
