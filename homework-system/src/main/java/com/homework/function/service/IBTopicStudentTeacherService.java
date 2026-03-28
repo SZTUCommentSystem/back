@@ -17,7 +17,7 @@ public interface IBTopicStudentTeacherService
      * @param topicStudentId 作业题目批改标语主键
      * @return 作业题目批改标语
      */
-    public BTopicStudentTeacher selectBTopicStudentTeacherByTopicStudentId(Long topicStudentId);
+    public BTopicStudentTeacher selectBTopicStudentTeacherById(Long topicStudentId);
 
     /**
      * 查询作业题目批改标语列表
@@ -45,11 +45,19 @@ public interface IBTopicStudentTeacherService
 
     /**
      * 批量删除作业题目批改标语
-     * 
+     *
      * @param topicStudentIds 需要删除的作业题目批改标语主键集合
      * @return 结果
      */
     public int deleteBTopicStudentTeacherByTopicStudentIds(Long[] topicStudentIds);
+
+    /**
+     * 批量删除作业题目批改标语
+     *
+     * @param ids 需要删除的作业题目批改标语主键集合
+     * @return 结果
+     */
+    public int deleteBTopicStudentTeacherByIds(Long[] ids);
 
     /**
      * 删除作业题目批改标语信息

@@ -77,7 +77,8 @@ public class BTopicController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody BTopic bTopic)
     {
-        return toAjax(bTopicService.insertBTopic(bTopic));
+        bTopicService.insertBTopic(bTopic);
+        return success();
     }
 
     /**

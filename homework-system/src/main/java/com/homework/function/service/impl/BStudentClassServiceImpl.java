@@ -22,13 +22,13 @@ public class BStudentClassServiceImpl implements IBStudentClassService
     /**
      * 查询学生班级信息
      * 
-     * @param studentId 学生班级信息主键
+     * @param id 学生班级信息主键
      * @return 学生班级信息
      */
     @Override
-    public BStudentClass selectBStudentClassByStudentId(Long studentId)
+    public BStudentClass selectBStudentClassById(Long id)
     {
-        return bStudentClassMapper.selectBStudentClassByStudentId(studentId);
+        return bStudentClassMapper.selectBStudentClassById(id);
     }
 
     /**
@@ -69,7 +69,7 @@ public class BStudentClassServiceImpl implements IBStudentClassService
 
     /**
      * 批量删除学生班级信息
-     * 
+     *
      * @param studentIds 需要删除的学生班级信息主键
      * @return 结果
      */
@@ -78,6 +78,20 @@ public class BStudentClassServiceImpl implements IBStudentClassService
     {
         return bStudentClassMapper.deleteBStudentClassByStudentIds(studentIds);
     }
+
+    /**
+     * 批量删除学生班级信息
+     *
+     * @param ids 需要删除的学生班级信息主键
+     * @return 结果
+     */
+    @Override
+    public int deleteBStudentClassByIds(Long[] ids)
+    {
+        return bStudentClassMapper.deleteBStudentClassByIds(ids);
+    }
+
+
 
     /**
      * 删除学生班级信息信息

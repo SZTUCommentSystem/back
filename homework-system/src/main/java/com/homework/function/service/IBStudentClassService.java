@@ -14,10 +14,10 @@ public interface IBStudentClassService
     /**
      * 查询学生班级信息
      * 
-     * @param studentId 学生班级信息主键
+     * @param id 学生班级信息主键
      * @return 学生班级信息
      */
-    public BStudentClass selectBStudentClassByStudentId(Long studentId);
+    public BStudentClass selectBStudentClassById(Long id);
 
     /**
      * 查询学生班级信息列表
@@ -50,6 +50,14 @@ public interface IBStudentClassService
      * @return 结果
      */
     public int deleteBStudentClassByStudentIds(Long[] studentIds);
+
+    /**
+     * 批量删除学生班级信息
+     *
+     * @param ids 需要删除的学生班级信息主键
+     * @return 结果
+     */
+    public int deleteBStudentClassByIds(Long[] ids);
 
     /**
      * 删除学生班级信息信息

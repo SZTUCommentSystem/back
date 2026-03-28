@@ -15,6 +15,11 @@ public class BTopicComment extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
+    /**
+     * 主键id
+     */
+    private Long id;
+
     /** 题库id */
     @Excel(name = "题库id")
     private Long topicId;
@@ -27,7 +32,15 @@ public class BTopicComment extends BaseEntity
     @Excel(name = "权重数值")
     private String weightNum;
 
-    public void setTopicId(Long topicId) 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setTopicId(Long topicId)
     {
         this.topicId = topicId;
     }

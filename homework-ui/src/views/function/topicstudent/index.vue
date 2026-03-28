@@ -130,7 +130,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
       v-show="total>0"
       :total="total"
@@ -156,6 +156,9 @@
         </el-form-item>
         <el-form-item label="回答信息" prop="answerInfo">
           <el-input v-model="form.answerInfo" type="textarea" placeholder="请输入内容" />
+        </el-form-item>
+        <el-form-item label="回答图片" prop="topicUrls">
+          <image-upload v-model="form.topicUrls"/>
         </el-form-item>
         <el-form-item label="得分" prop="infoNum">
           <el-input v-model="form.infoNum" placeholder="请输入得分" />

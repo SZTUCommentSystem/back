@@ -1,9 +1,12 @@
 package com.homework.function.domain;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.homework.common.annotation.Excel;
 import com.homework.common.core.domain.BaseEntity;
+
+import java.util.Date;
 
 /**
  * 学生作业题目对象 b_topic_student
@@ -47,6 +50,18 @@ public class BTopicStudent extends BaseEntity
     private String infoCorrect;
 
     private String answerUrls;
+
+    /** 回答时间 */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date answerTime;
+
+    public Date getAnswerTime() {
+        return answerTime;
+    }
+
+    public void setAnswerTime(Date answerTime) {
+        this.answerTime = answerTime;
+    }
 
     public String getAnswerUrls() {
         return answerUrls;

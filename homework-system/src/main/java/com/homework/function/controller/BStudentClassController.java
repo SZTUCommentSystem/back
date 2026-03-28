@@ -64,9 +64,9 @@ public class BStudentClassController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('function:studentClass:query')")
     @GetMapping(value = "/{studentId}")
-    public AjaxResult getInfo(@PathVariable("studentId") Long studentId)
+    public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return success(bStudentClassService.selectBStudentClassByStudentId(studentId));
+        return success(bStudentClassService.selectBStudentClassById(id));
     }
 
     /**
@@ -96,9 +96,9 @@ public class BStudentClassController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('function:studentClass:remove')")
     @Log(title = "学生班级信息", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{studentIds}")
-    public AjaxResult remove(@PathVariable Long[] studentIds)
+	@DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Long[] ids)
     {
-        return toAjax(bStudentClassService.deleteBStudentClassByStudentIds(studentIds));
+        return toAjax(bStudentClassService.deleteBStudentClassByIds(ids));
     }
 }

@@ -33,7 +33,7 @@ public interface IBTopicService
      * @param bTopic 题库信息
      * @return 结果
      */
-    public int insertBTopic(BTopic bTopic);
+    public void insertBTopic(BTopic bTopic);
 
     /**
      * 修改题库信息

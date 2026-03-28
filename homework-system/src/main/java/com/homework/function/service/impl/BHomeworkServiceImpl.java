@@ -1,5 +1,6 @@
 package com.homework.function.service.impl;
 
+import java.util.Date;
 import java.util.List;
 
 import com.homework.function.domain.*;
@@ -110,21 +111,25 @@ public class BHomeworkServiceImpl implements IBHomeworkService
      */
     @Override
     public void release(BHomework bHomework){
+        //1.根据班级获取到所有学生
         List<BStudent> bStudents = bStudentMapper.selectBStudentListByClassIds(bHomework.getClassIds());
+        //2.根据作业信息获取到所有题目
         List<BTopic> bTopics = bTopicMapper.selectBTopicListByTopicIds(bHomework.getTopicIds());
         for (BStudent student:bStudents) {
             BHomeworkStudent bHomeworkStudent = new BHomeworkStudent();
             bHomeworkStudent.setHomeworkId(bHomework.getHomeworkId());
             bHomeworkStudent.setStudentId(student.getStudentId());
-            bHomeworkStudent.setInfoState("已发布");
+            bHomeworkStudent.setInfoState("未批改");
+            bHomeworkStudent.setStartTime(new Date());
             bHomeworkStudentMapper.insertBHomeworkStudent(bHomeworkStudent);
             for (BTopic topic:bTopics) {
                 BTopicStudent bTopicStudent = new BTopicStudent();
                 bTopicStudent.setHomeworkStudentId(bHomeworkStudent.getId());
                 bTopicStudent.setStudentId(student.getStudentId());
-                bTopicStudent.setInfoState("已发布");
+                bTopicStudent.setInfoState("未批改");
                 bTopicStudent.setTopicId(topic.getTopicId());
                 bTopicStudentMapper.insertBTopicStudent(bTopicStudent);
+
             }
         }
     }

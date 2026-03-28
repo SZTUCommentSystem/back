@@ -22,13 +22,13 @@ public class BTopicStudentTeacherServiceImpl implements IBTopicStudentTeacherSer
     /**
      * 查询作业题目批改标语
      * 
-     * @param topicStudentId 作业题目批改标语主键
+     * @param id 作业题目批改标语主键
      * @return 作业题目批改标语
      */
     @Override
-    public BTopicStudentTeacher selectBTopicStudentTeacherByTopicStudentId(Long topicStudentId)
+    public BTopicStudentTeacher selectBTopicStudentTeacherById(Long id)
     {
-        return bTopicStudentTeacherMapper.selectBTopicStudentTeacherByTopicStudentId(topicStudentId);
+        return bTopicStudentTeacherMapper.selectBTopicStudentTeacherById(id);
     }
 
     /**
@@ -69,7 +69,7 @@ public class BTopicStudentTeacherServiceImpl implements IBTopicStudentTeacherSer
 
     /**
      * 批量删除作业题目批改标语
-     * 
+     *
      * @param topicStudentIds 需要删除的作业题目批改标语主键
      * @return 结果
      */
@@ -78,6 +78,20 @@ public class BTopicStudentTeacherServiceImpl implements IBTopicStudentTeacherSer
     {
         return bTopicStudentTeacherMapper.deleteBTopicStudentTeacherByTopicStudentIds(topicStudentIds);
     }
+
+    /**
+     * 批量删除作业题目批改标语
+     *
+     * @param ids 需要删除的作业题目批改标语主键
+     * @return 结果
+     */
+    @Override
+    public int deleteBTopicStudentTeacherByIds(Long[] ids)
+    {
+        return bTopicStudentTeacherMapper.deleteBTopicStudentTeacherByIds(ids);
+    }
+
+
 
     /**
      * 删除作业题目批改标语信息

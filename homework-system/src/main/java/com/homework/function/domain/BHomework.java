@@ -20,6 +20,7 @@ public class BHomework extends BaseEntity
     /** 主键ID */
     private Long homeworkId;
 
+    private Long classId;
     /** 课程id */
     @Excel(name = "课程id")
     private Long courseId;
@@ -53,7 +54,27 @@ public class BHomework extends BaseEntity
     @Excel(name = "用户id")
     private Long userId;
 
-    public void setHomeworkId(Long homeworkId) 
+    /** 开始时间 */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date startTime;
+
+    public Date getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(Date startTime) {
+        this.startTime = startTime;
+    }
+
+    public Long getClassId() {
+        return classId;
+    }
+
+    public void setClassId(Long classId) {
+        this.classId = classId;
+    }
+
+    public void setHomeworkId(Long homeworkId)
     {
         this.homeworkId = homeworkId;
     }

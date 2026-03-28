@@ -15,6 +15,8 @@ public class BTopicStudentTeacher extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
+
     /** 学生作业题目id */
     @Excel(name = "学生作业题目id")
     private Long topicStudentId;
@@ -31,7 +33,15 @@ public class BTopicStudentTeacher extends BaseEntity
     @Excel(name = "权重数值")
     private String weightNum;
 
-    public void setTopicStudentId(Long topicStudentId) 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setTopicStudentId(Long topicStudentId)
     {
         this.topicStudentId = topicStudentId;
     }

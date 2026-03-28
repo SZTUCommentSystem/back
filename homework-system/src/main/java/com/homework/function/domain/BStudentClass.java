@@ -19,11 +19,21 @@ public class BStudentClass extends BaseEntity
     @Excel(name = "学生id")
     private Long studentId;
 
+    private Long id;
+
     /** 班级id */
     @Excel(name = "班级id")
     private Long classId;
 
-    public void setStudentId(Long studentId) 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setStudentId(Long studentId)
     {
         this.studentId = studentId;
     }

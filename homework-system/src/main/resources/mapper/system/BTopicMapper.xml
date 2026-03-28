@@ -10,36 +10,38 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="topicTypeId"    column="topic_type_id"    />
         <result property="topicTitle"    column="topic_title"    />
         <result property="labelIds"    column="label_ids"    />
-        <result property="commentIds"    column="comment_ids"    />
         <result property="topicUrls"    column="topic_urls"    />
         <result property="topicInfo"    column="topic_info"    />
         <result property="topicAnswerUrls"    column="topic_answer_urls"    />
         <result property="topicAnswerInfo"    column="topic_answer_info"    />
+        <result property="topicScore"    column="topic_score"    />
+        <result property="topicTypeName"    column="topicTypeName"    />
     </resultMap>
 
     <sql id="selectBTopicVo">
-        select topic_id, course_id,topic_answer_urls,topic_answer_info, topic_type_id, topic_title,
-               label_ids, comment_ids, topic_urls, topic_info
-        from b_topic
+        select d.topic_id, d.topic_score,d.course_id,d.topic_answer_urls,d.topic_answer_info, d.topic_type_id, d.topic_title,
+               d.label_ids, d.topic_urls, u.topic_type_name as topicTypeName,d.topic_info
+        from b_topic d
+        left join b_topic_type u on u.topic_type_id = d.topic_type_id
     </sql>
 
     <select id="selectBTopicList" parameterType="BTopic" resultMap="BTopicResult">
         <include refid="selectBTopicVo"/>
         <where>  
-            <if test="courseId != null "> and course_id = #{courseId}</if>
-            <if test="topicTypeId != null "> and topic_type_id = #{topicTypeId}</if>
-            <if test="topicTitle != null  and topicTitle != ''"> and topic_title = #{topicTitle}</if>
-            <if test="labelIds != null  and labelIds != ''"> and label_ids = #{labelIds}</if>
-            <if test="commentIds != null  and commentIds != ''"> and comment_ids = #{commentIds}</if>
-            <if test="topicUrls != null  and topicUrls != ''"> and topic_urls = #{topicUrls}</if>
-            <if test="topicInfo != null  and topicInfo != ''"> and topic_info = #{topicInfo}</if>
+            <if test="courseId != null "> and d.course_id = #{courseId}</if>
+            <if test="topicTypeId != null "> and d.topic_type_id = #{topicTypeId}</if>
+            <if test="topicTitle != null  and topicTitle != ''"> and d.topic_title like concat('%', #{topicTitle}, '%') </if>
+            <if test="topicTypeName != null  and topicTypeName != ''"> and u.topic_type_name like concat('%', #{topicTypeName}, '%') </if>
+            <if test="labelIds != null  and labelIds != ''"> and d.label_ids = #{labelIds}</if>
+            <if test="topicUrls != null  and topicUrls != ''"> and d.topic_urls = #{topicUrls}</if>
+            <if test="topicInfo != null  and topicInfo != ''"> and d.topic_info = #{topicInfo}</if>
         </where>
     </select>
 
     <select id="selectBTopicListByTopicIds" parameterType="String" resultMap="BTopicResult">
         <include refid="selectBTopicVo"/>
         <where>
-            <if test="topicIds != null "> and topic_id in (#{topicIds})</if>
+            <if test="topicIds != null "> and FIND_IN_SET(topic_id, #{topicIds}) </if>
         </where>
     </select>
 
@@ -55,25 +57,22 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="topicTypeId != null">topic_type_id,</if>
             <if test="topicTitle != null">topic_title,</if>
             <if test="labelIds != null">label_ids,</if>
-            <if test="commentIds != null">comment_ids,</if>
             <if test="topicUrls != null">topic_urls,</if>
             <if test="topicInfo != null">topic_info,</if>
-
             <if test="topicAnswerUrls != null">topic_answer_urls,</if>
             <if test="topicAnswerInfo != null">topic_answer_info,</if>
-
+            <if test="topicScore != null">topic_score,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="courseId != null">#{courseId},</if>
             <if test="topicTypeId != null">#{topicTypeId},</if>
             <if test="topicTitle != null">#{topicTitle},</if>
             <if test="labelIds != null">#{labelIds},</if>
-            <if test="commentIds != null">#{commentIds},</if>
             <if test="topicUrls != null">#{topicUrls},</if>
             <if test="topicInfo != null">#{topicInfo},</if>
-
             <if test="topicAnswerUrls != null">#{topicAnswerUrls},</if>
             <if test="topicAnswerInfo != null">#{topicAnswerInfo},</if>
+            <if test="topicScore != null">#{topicScore},</if>
          </trim>
     </insert>
 
@@ -84,13 +83,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="topicTypeId != null">topic_type_id = #{topicTypeId},</if>
             <if test="topicTitle != null">topic_title = #{topicTitle},</if>
             <if test="labelIds != null">label_ids = #{labelIds},</if>
-            <if test="commentIds != null">comment_ids = #{commentIds},</if>
             <if test="topicUrls != null">topic_urls = #{topicUrls},</if>
             <if test="topicInfo != null">topic_info = #{topicInfo},</if>
-
             <if test="topicAnswerUrls != null">topic_answer_urls = #{topicAnswerUrls},</if>
             <if test="topicAnswerInfo != null">topic_answer_info = #{topicAnswerInfo},</if>
-
+            <if test="topicScore != null">topic_score = #{topicScore},</if>
         </trim>
         where topic_id = #{topicId}
     </update>

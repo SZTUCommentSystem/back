@@ -9,7 +9,7 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="题目类型" prop="topicTypeId">
+      <el-form-item label="题目类型id" prop="topicTypeId">
         <el-input
           v-model="queryParams.topicTypeId"
           placeholder="请输入题目类型"
@@ -17,6 +17,16 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="题目类型" prop="topicTypeName">
+        <el-input
+          v-model="queryParams.topicTypeName"
+          placeholder="请输入题目类型"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+
+
       <el-form-item label="题目标题" prop="topicTitle">
         <el-input
           v-model="queryParams.topicTitle"
@@ -33,14 +43,14 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="评语ids" prop="commentIds">
-        <el-input
-          v-model="queryParams.commentIds"
-          placeholder="请输入评语ids"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
+<!--      <el-form-item label="评语ids" prop="commentIds">-->
+<!--        <el-input-->
+<!--          v-model="queryParams.commentIds"-->
+<!--          placeholder="请输入评语ids"-->
+<!--          clearable-->
+<!--          @keyup.enter.native="handleQuery"-->
+<!--        />-->
+<!--      </el-form-item>-->
       <el-form-item>
         <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -97,10 +107,11 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="主键ID" align="center" prop="topicId" />
       <el-table-column label="课程id" align="center" prop="courseId" />
-      <el-table-column label="题目类型" align="center" prop="topicTypeId" />
+      <el-table-column label="题目类型id" align="center" prop="topicTypeId" />
+      <el-table-column label="题目类型" align="center" prop="topicTypeName" />
       <el-table-column label="题目标题" align="center" prop="topicTitle" />
       <el-table-column label="标签ids" align="center" prop="labelIds" />
-      <el-table-column label="评语ids" align="center" prop="commentIds" />
+<!--      <el-table-column label="评语ids" align="center" prop="commentIds" />-->
       <el-table-column label="图片" align="center" prop="topicUrls" />
       <el-table-column label="题目叙述" align="center" prop="topicInfo" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -122,7 +133,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
       v-show="total>0"
       :total="total"
@@ -149,12 +160,25 @@
         <el-form-item label="评语ids" prop="commentIds">
           <el-input v-model="form.commentIds" placeholder="请输入评语ids" />
         </el-form-item>
-        <el-form-item label="图片" prop="topicUrls">
-          <el-input v-model="form.topicUrls" type="textarea" placeholder="请输入内容" />
+        <el-form-item label="题目图片" prop="topicUrls">
+          <image-upload v-model="form.topicUrls"/>
         </el-form-item>
         <el-form-item label="题目叙述" prop="topicInfo">
           <el-input v-model="form.topicInfo" type="textarea" placeholder="请输入内容" />
         </el-form-item>
+
+        <el-form-item label="题目分数" prop="topicScore">
+          <el-input v-model="form.topicScore" placeholder="请输入内容" />
+        </el-form-item>
+        <el-form-item label="题目答案图" prop="topicAnswerUrls">
+          <image-upload v-model="form.topicAnswerUrls"/>
+        </el-form-item>
+        <el-form-item label="题目答案" prop="topicAnswerInfo">
+          <el-input v-model="form.topicAnswerInfo" placeholder="请输入内容" />
+        </el-form-item>
+
+
+
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
@@ -197,7 +221,7 @@ export default {
         topicTypeId: null,
         topicTitle: null,
         labelIds: null,
-        commentIds: null,
+        topicTypeName: null,
         topicUrls: null,
         topicInfo: null
       },
@@ -234,7 +258,7 @@ export default {
         topicTypeId: null,
         topicTitle: null,
         labelIds: null,
-        commentIds: null,
+        // commentIds: null,
         topicUrls: null,
         topicInfo: null
       };

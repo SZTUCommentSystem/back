@@ -71,17 +71,18 @@
 
     <el-table v-loading="loading" :data="studentClassList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
+      <el-table-column label="主键id" align="center" prop="id" />
       <el-table-column label="学生id" align="center" prop="studentId" />
       <el-table-column label="班级id" align="center" prop="classId" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-edit"
-            @click="handleUpdate(scope.row)"
-            v-hasPermi="['function:studentClass:edit']"
-          >修改</el-button>
+<!--          <el-button-->
+<!--            size="mini"-->
+<!--            type="text"-->
+<!--            icon="el-icon-edit"-->
+<!--            @click="handleUpdate(scope.row)"-->
+<!--            v-hasPermi="['function:studentClass:edit']"-->
+<!--          >修改</el-button>-->
           <el-button
             size="mini"
             type="text"
@@ -92,7 +93,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
       v-show="total>0"
       :total="total"
@@ -179,6 +180,7 @@ export default {
     // 表单重置
     reset() {
       this.form = {
+        id: null,
         studentId: null,
         classId: null
       };
@@ -196,7 +198,7 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.studentId)
+      this.ids = selection.map(item => item.id)
       this.single = selection.length!==1
       this.multiple = !selection.length
     },
@@ -209,8 +211,8 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const studentId = row.studentId || this.ids
-      getStudentClass(studentId).then(response => {
+      const id = row.id || this.ids
+      getStudentClass(id).then(response => {
         this.form = response.data;
         this.open = true;
         this.title = "修改学生班级信息";
@@ -220,7 +222,7 @@ export default {
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          if (this.form.studentId != null) {
+          if (this.form.id != null) {
             updateStudentClass(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
@@ -238,9 +240,9 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      const studentIds = row.studentId || this.ids;
-      this.$modal.confirm('是否确认删除学生班级信息编号为"' + studentIds + '"的数据项？').then(function() {
-        return delStudentClass(studentIds);
+      const ids = row.id || this.ids;
+      this.$modal.confirm('是否确认删除学生班级信息编号为"' + ids + '"的数据项？').then(function() {
+        return delStudentClass(ids);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");

@@ -79,6 +79,7 @@
 
     <el-table v-loading="loading" :data="topicCommentList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
+      <el-table-column label="主键id" align="center" prop="id" />
       <el-table-column label="题库id" align="center" prop="topicId" />
       <el-table-column label="评语id" align="center" prop="commentId" />
       <el-table-column label="权重数值" align="center" prop="weightNum" />
@@ -101,7 +102,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
       v-show="total>0"
       :total="total"
@@ -192,6 +193,7 @@ export default {
     // 表单重置
     reset() {
       this.form = {
+        id: null,
         topicId: null,
         commentId: null,
         weightNum: null
@@ -210,7 +212,7 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.topicId)
+      this.ids = selection.map(item => item.id)
       this.single = selection.length!==1
       this.multiple = !selection.length
     },
@@ -223,8 +225,8 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const topicId = row.topicId || this.ids
-      getTopicComment(topicId).then(response => {
+      const id = row.id || this.ids
+      getTopicComment(id).then(response => {
         this.form = response.data;
         this.open = true;
         this.title = "修改题目评语中间";
@@ -234,7 +236,7 @@ export default {
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          if (this.form.topicId != null) {
+          if (this.form.id != null) {
             updateTopicComment(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
@@ -252,9 +254,9 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      const topicIds = row.topicId || this.ids;
-      this.$modal.confirm('是否确认删除题目评语中间编号为"' + topicIds + '"的数据项？').then(function() {
-        return delTopicComment(topicIds);
+      const ids = row.id || this.ids;
+      this.$modal.confirm('是否确认删除题目评语中间编号为"' + ids + '"的数据项？').then(function() {
+        return delTopicComment(ids);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");

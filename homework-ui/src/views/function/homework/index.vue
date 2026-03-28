@@ -1,6 +1,16 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+
+
+      <el-form-item label="班级id" prop="classId">
+        <el-input
+          v-model="queryParams.classId"
+          placeholder="班级id"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
       <el-form-item label="课程id" prop="courseId">
         <el-input
           v-model="queryParams.courseId"
@@ -151,7 +161,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
       v-show="total>0"
       :total="total"
@@ -230,6 +240,7 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
+        classId: null,
         courseId: null,
         homeworkTitle: null,
         homeworkContentId: null,

@@ -14,10 +14,10 @@ public interface IBTopicCommentService
     /**
      * 查询题目评语中间
      * 
-     * @param topicId 题目评语中间主键
+     * @param id 题目评语中间主键
      * @return 题目评语中间
      */
-    public BTopicComment selectBTopicCommentByTopicId(Long topicId);
+    public BTopicComment selectBTopicCommentById(Long id);
 
     /**
      * 查询题目评语中间列表
@@ -46,10 +46,10 @@ public interface IBTopicCommentService
     /**
      * 批量删除题目评语中间
      * 
-     * @param topicIds 需要删除的题目评语中间主键集合
+     * @param ids 需要删除的题目评语中间主键集合
      * @return 结果
      */
-    public int deleteBTopicCommentByTopicIds(Long[] topicIds);
+    public int deleteBTopicCommentByIds(Long[] ids);
 
     /**
      * 删除题目评语中间信息
@@ -57,5 +57,5 @@ public interface IBTopicCommentService
      * @param topicId 题目评语中间主键
      * @return 结果
      */
-    public int deleteBTopicCommentByTopicId(Long topicId);
+    public int deleteBTopicCommentById(Long topicId);
 }

@@ -72,6 +72,8 @@
     <el-table v-loading="loading" :data="typeList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="主键ID" align="center" prop="commentTypeId" />
+      <el-table-column label="上级id" align="center" prop="parentId" />
+
       <el-table-column label="课程id" align="center" prop="courseId" />
       <el-table-column label="评语类型名称" align="center" prop="commentTypeName" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -93,7 +95,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
       v-show="total>0"
       :total="total"
@@ -108,6 +110,10 @@
         <el-form-item label="课程id" prop="courseId">
           <el-input v-model="form.courseId" placeholder="请输入课程id" />
         </el-form-item>
+        <el-form-item label="上级id" prop="parentId">
+          <el-input v-model="form.parentId" placeholder="" />
+        </el-form-item>
+
         <el-form-item label="评语类型名称" prop="commentTypeName">
           <el-input v-model="form.commentTypeName" placeholder="请输入评语类型名称" />
         </el-form-item>

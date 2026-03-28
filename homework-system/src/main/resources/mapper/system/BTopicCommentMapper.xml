@@ -5,13 +5,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 <mapper namespace="com.homework.function.mapper.BTopicCommentMapper">
     
     <resultMap type="BTopicComment" id="BTopicCommentResult">
+
+        <result property="id"    column="id"    />
         <result property="topicId"    column="topic_id"    />
         <result property="commentId"    column="comment_id"    />
         <result property="weightNum"    column="weight_num"    />
     </resultMap>
 
     <sql id="selectBTopicCommentVo">
-        select topic_id, comment_id, weight_num from b_topic_comment
+        select id,topic_id, comment_id, weight_num from b_topic_comment
     </sql>
 
     <select id="selectBTopicCommentList" parameterType="BTopicComment" resultMap="BTopicCommentResult">
@@ -23,9 +25,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
     
-    <select id="selectBTopicCommentByTopicId" parameterType="Long" resultMap="BTopicCommentResult">
+    <select id="selectBTopicCommentById" parameterType="Long" resultMap="BTopicCommentResult">
         <include refid="selectBTopicCommentVo"/>
-        where topic_id = #{topicId}
+        where id = #{id}
     </select>
         
     <insert id="insertBTopicComment" parameterType="BTopicComment">
@@ -45,20 +47,25 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateBTopicComment" parameterType="BTopicComment">
         update b_topic_comment
         <trim prefix="SET" suffixOverrides=",">
+            <if test="topicId != null">topic_id = #{topicId},</if>
             <if test="commentId != null">comment_id = #{commentId},</if>
             <if test="weightNum != null">weight_num = #{weightNum},</if>
         </trim>
-        where topic_id = #{topicId}
+        where id = #{id}
     </update>
+
+    <delete id="deleteBTopicCommentById" parameterType="Long">
+        delete from b_topic_comment where id = #{id}
+    </delete>
 
     <delete id="deleteBTopicCommentByTopicId" parameterType="Long">
         delete from b_topic_comment where topic_id = #{topicId}
     </delete>
 
-    <delete id="deleteBTopicCommentByTopicIds" parameterType="String">
-        delete from b_topic_comment where topic_id in 
-        <foreach item="topicId" collection="array" open="(" separator="," close=")">
-            #{topicId}
+    <delete id="deleteBTopicCommentByIds" parameterType="String">
+        delete from b_topic_comment where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
         </foreach>
     </delete>
 </mapper>

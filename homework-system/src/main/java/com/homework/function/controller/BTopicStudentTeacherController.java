@@ -63,10 +63,10 @@ public class BTopicStudentTeacherController extends BaseController
      * 获取作业题目批改标语详细信息
      */
     @PreAuthorize("@ss.hasPermi('function:topicStudentTeacher:query')")
-    @GetMapping(value = "/{topicStudentId}")
-    public AjaxResult getInfo(@PathVariable("topicStudentId") Long topicStudentId)
+    @GetMapping(value = "/{id}")
+    public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return success(bTopicStudentTeacherService.selectBTopicStudentTeacherByTopicStudentId(topicStudentId));
+        return success(bTopicStudentTeacherService.selectBTopicStudentTeacherById(id));
     }
 
     /**
@@ -96,9 +96,9 @@ public class BTopicStudentTeacherController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('function:topicStudentTeacher:remove')")
     @Log(title = "作业题目批改标语", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{topicStudentIds}")
-    public AjaxResult remove(@PathVariable Long[] topicStudentIds)
+	@DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Long[] ids)
     {
-        return toAjax(bTopicStudentTeacherService.deleteBTopicStudentTeacherByTopicStudentIds(topicStudentIds));
+        return toAjax(bTopicStudentTeacherService.deleteBTopicStudentTeacherByIds(ids));
     }
 }

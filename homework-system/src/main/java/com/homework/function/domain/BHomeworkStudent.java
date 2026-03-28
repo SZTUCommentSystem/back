@@ -1,9 +1,12 @@
 package com.homework.function.domain;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.homework.common.annotation.Excel;
 import com.homework.common.core.domain.BaseEntity;
+
+import java.util.Date;
 
 /**
  * 学生作业对象 b_homework_student
@@ -29,6 +32,18 @@ public class BHomeworkStudent extends BaseEntity
     /** 状态 */
     @Excel(name = "状态")
     private String infoState;
+
+    /** 开始时间 */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date startTime;
+
+    public Date getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(Date startTime) {
+        this.startTime = startTime;
+    }
 
     public void setId(Long id) 
     {

@@ -5,6 +5,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 <mapper namespace="com.homework.function.mapper.BTopicStudentTeacherMapper">
     
     <resultMap type="BTopicStudentTeacher" id="BTopicStudentTeacherResult">
+
+        <result property="id"    column="id"    />
         <result property="topicStudentId"    column="topic_student_id"    />
         <result property="topicId"    column="topic_id"    />
         <result property="commentId"    column="comment_id"    />
@@ -12,7 +14,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectBTopicStudentTeacherVo">
-        select topic_student_id, topic_id, comment_id, weight_num from b_topic_student_teacher
+        select id,topic_student_id, topic_id, comment_id, weight_num from b_topic_student_teacher
     </sql>
 
     <select id="selectBTopicStudentTeacherList" parameterType="BTopicStudentTeacher" resultMap="BTopicStudentTeacherResult">
@@ -24,10 +26,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="weightNum != null  and weightNum != ''"> and weight_num = #{weightNum}</if>
         </where>
     </select>
-    
+
     <select id="selectBTopicStudentTeacherByTopicStudentId" parameterType="Long" resultMap="BTopicStudentTeacherResult">
         <include refid="selectBTopicStudentTeacherVo"/>
         where topic_student_id = #{topicStudentId}
+    </select>
+
+    <select id="selectBTopicStudentTeacherById" parameterType="Long" resultMap="BTopicStudentTeacherResult">
+        <include refid="selectBTopicStudentTeacherVo"/>
+        where id = #{id}
     </select>
         
     <insert id="insertBTopicStudentTeacher" parameterType="BTopicStudentTeacher">
@@ -50,10 +57,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update b_topic_student_teacher
         <trim prefix="SET" suffixOverrides=",">
             <if test="topicId != null">topic_id = #{topicId},</if>
+            <if test="topicStudentId != null">topic_student_id = #{topicStudentId},</if>
             <if test="commentId != null">comment_id = #{commentId},</if>
             <if test="weightNum != null">weight_num = #{weightNum},</if>
         </trim>
-        where topic_student_id = #{topicStudentId}
+        where id = #{id}
     </update>
 
     <delete id="deleteBTopicStudentTeacherByTopicStudentId" parameterType="Long">
@@ -61,9 +69,19 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteBTopicStudentTeacherByTopicStudentIds" parameterType="String">
-        delete from b_topic_student_teacher where topic_student_id in 
+        delete from b_topic_student_teacher where topic_student_id in
         <foreach item="topicStudentId" collection="array" open="(" separator="," close=")">
             #{topicStudentId}
         </foreach>
     </delete>
+
+    <delete id="deleteBTopicStudentTeacherByIds" parameterType="String">
+        delete from b_topic_student_teacher where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+
+
 </mapper>

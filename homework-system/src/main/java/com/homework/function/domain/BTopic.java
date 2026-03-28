@@ -5,6 +5,9 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import com.homework.common.annotation.Excel;
 import com.homework.common.core.domain.BaseEntity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * 题库信息对象 b_topic
  * 
@@ -25,7 +28,7 @@ public class BTopic extends BaseEntity
     /** 题目类型 */
     @Excel(name = "题目类型")
     private Long topicTypeId;
-
+    private String topicTypeName;
     /** 题目标题 */
     @Excel(name = "题目标题")
     private String topicTitle;
@@ -35,7 +38,6 @@ public class BTopic extends BaseEntity
     private String labelIds;
 
     /** 评语ids */
-    @Excel(name = "评语ids")
     private String commentIds;
 
     /** 图片 */
@@ -49,7 +51,51 @@ public class BTopic extends BaseEntity
     private String topicAnswerUrls;
     private String topicAnswerInfo;
 
-    public void setTopicId(Long topicId) 
+    /**
+     * 是否平均权重【是  否】
+     */
+    private String isSvg;
+
+    /**
+     * 题目分数
+     */
+    private String topicScore;
+
+    List<BTopicComment> topicComments = new ArrayList<BTopicComment>();
+
+    public List<BTopicComment> getTopicComments() {
+        return topicComments;
+    }
+
+    public void setTopicComments(List<BTopicComment> topicComments) {
+        this.topicComments = topicComments;
+    }
+
+    public String getIsSvg() {
+        return isSvg;
+    }
+
+    public void setIsSvg(String isSvg) {
+        this.isSvg = isSvg;
+    }
+
+    public String getTopicTypeName() {
+        return topicTypeName;
+    }
+
+    public void setTopicTypeName(String topicTypeName) {
+        this.topicTypeName = topicTypeName;
+    }
+
+    public String getTopicScore() {
+        return topicScore;
+    }
+
+    public void setTopicScore(String topicScore) {
+        this.topicScore = topicScore;
+    }
+
+    public void setTopicId(Long topicId)
     {
         this.topicId = topicId;
     }
@@ -94,12 +140,12 @@ public class BTopic extends BaseEntity
     {
         return labelIds;
     }
-    public void setCommentIds(String commentIds) 
+    public void setCommentIds(String commentIds)
     {
         this.commentIds = commentIds;
     }
 
-    public String getCommentIds() 
+    public String getCommentIds()
     {
         return commentIds;
     }
@@ -146,7 +192,7 @@ public class BTopic extends BaseEntity
             .append("topicTypeId", getTopicTypeId())
             .append("topicTitle", getTopicTitle())
             .append("labelIds", getLabelIds())
-            .append("commentIds", getCommentIds())
+//            .append("commentIds", getCommentIds())
             .append("topicUrls", getTopicUrls())
             .append("topicInfo", getTopicInfo())
             .toString();

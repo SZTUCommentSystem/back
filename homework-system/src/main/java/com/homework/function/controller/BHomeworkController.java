@@ -1,5 +1,6 @@
 package com.homework.function.controller;
 
+import java.util.Date;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -89,6 +90,7 @@ public class BHomeworkController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody BHomework bHomework)
     {
+        bHomework.setCreateTime(new Date());
         return toAjax(bHomeworkService.insertBHomework(bHomework));
     }
 
@@ -100,6 +102,7 @@ public class BHomeworkController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody BHomework bHomework)
     {
+        bHomework.setUpdateTime(new Date());
         return toAjax(bHomeworkService.updateBHomework(bHomework));
     }
 

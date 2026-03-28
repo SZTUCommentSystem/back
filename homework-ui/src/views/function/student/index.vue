@@ -1,14 +1,6 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="班级id" prop="classId">
-        <el-input
-          v-model="queryParams.classId"
-          placeholder="请输入班级id"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="学生姓名" prop="studentName">
         <el-input
           v-model="queryParams.studentName"
@@ -104,7 +96,7 @@
     <el-table v-loading="loading" :data="studentList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="主键ID" align="center" prop="studentId" />
-      <el-table-column label="班级id" align="center" prop="classId" />
+<!--      <el-table-column label="班级id" align="center" prop="classId" />-->
       <el-table-column label="学生姓名" align="center" prop="studentName" />
       <el-table-column label="手机号" align="center" prop="studentTel" />
       <el-table-column label="邮箱" align="center" prop="studentEmail" />
@@ -129,7 +121,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
       v-show="total>0"
       :total="total"
@@ -141,9 +133,9 @@
     <!-- 添加或修改学生信息对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="班级id" prop="classId">
-          <el-input v-model="form.classId" placeholder="请输入班级id" />
-        </el-form-item>
+<!--        <el-form-item label="班级id" prop="classId">-->
+<!--          <el-input v-model="form.classId" placeholder="请输入班级id" />-->
+<!--        </el-form-item>-->
         <el-form-item label="学生姓名" prop="studentName">
           <el-input v-model="form.studentName" placeholder="请输入学生姓名" />
         </el-form-item>

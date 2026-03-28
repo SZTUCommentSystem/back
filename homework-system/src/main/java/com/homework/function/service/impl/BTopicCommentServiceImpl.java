@@ -22,13 +22,13 @@ public class BTopicCommentServiceImpl implements IBTopicCommentService
     /**
      * 查询题目评语中间
      * 
-     * @param topicId 题目评语中间主键
+     * @param id 题目评语中间主键
      * @return 题目评语中间
      */
     @Override
-    public BTopicComment selectBTopicCommentByTopicId(Long topicId)
+    public BTopicComment selectBTopicCommentById(Long id)
     {
-        return bTopicCommentMapper.selectBTopicCommentByTopicId(topicId);
+        return bTopicCommentMapper.selectBTopicCommentById(id);
     }
 
     /**
@@ -70,13 +70,13 @@ public class BTopicCommentServiceImpl implements IBTopicCommentService
     /**
      * 批量删除题目评语中间
      * 
-     * @param topicIds 需要删除的题目评语中间主键
+     * @param ids 需要删除的题目评语中间主键
      * @return 结果
      */
     @Override
-    public int deleteBTopicCommentByTopicIds(Long[] topicIds)
+    public int deleteBTopicCommentByIds(Long[] ids)
     {
-        return bTopicCommentMapper.deleteBTopicCommentByTopicIds(topicIds);
+        return bTopicCommentMapper.deleteBTopicCommentByIds(ids);
     }
 
     /**
@@ -86,8 +86,8 @@ public class BTopicCommentServiceImpl implements IBTopicCommentService
      * @return 结果
      */
     @Override
-    public int deleteBTopicCommentByTopicId(Long topicId)
+    public int deleteBTopicCommentById(Long topicId)
     {
-        return bTopicCommentMapper.deleteBTopicCommentByTopicId(topicId);
+        return bTopicCommentMapper.deleteBTopicCommentById(topicId);
     }
 }

@@ -87,6 +87,7 @@
 
     <el-table v-loading="loading" :data="topicStudentTeacherList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
+      <el-table-column label="主键id" align="center" prop="id" />
       <el-table-column label="学生作业题目id" align="center" prop="topicStudentId" />
       <el-table-column label="题目id" align="center" prop="topicId" />
       <el-table-column label="评语id" align="center" prop="commentId" />
@@ -110,7 +111,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <pagination
       v-show="total>0"
       :total="total"
@@ -205,6 +206,7 @@ export default {
     // 表单重置
     reset() {
       this.form = {
+        id: null,
         topicStudentId: null,
         topicId: null,
         commentId: null,
@@ -224,7 +226,7 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.topicStudentId)
+      this.ids = selection.map(item => item.id)
       this.single = selection.length!==1
       this.multiple = !selection.length
     },
@@ -237,8 +239,8 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const topicStudentId = row.topicStudentId || this.ids
-      getTopicStudentTeacher(topicStudentId).then(response => {
+      const id = row.id || this.ids
+      getTopicStudentTeacher(id).then(response => {
         this.form = response.data;
         this.open = true;
         this.title = "修改作业题目批改标语";
@@ -248,7 +250,7 @@ export default {
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          if (this.form.topicStudentId != null) {
+          if (this.form.id != null) {
             updateTopicStudentTeacher(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
@@ -266,9 +268,9 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      const topicStudentIds = row.topicStudentId || this.ids;
-      this.$modal.confirm('是否确认删除作业题目批改标语编号为"' + topicStudentIds + '"的数据项？').then(function() {
-        return delTopicStudentTeacher(topicStudentIds);
+      const ids = row.id || this.ids;
+      this.$modal.confirm('是否确认删除作业题目批改标语编号为"' + ids + '"的数据项？').then(function() {
+        return delTopicStudentTeacher(ids);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");

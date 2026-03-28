@@ -94,7 +94,7 @@ public class SysRegisterService
                     bStudent.setStudentName(sysUser.getUserName());
                     studentMapper.insertBStudent(bStudent);
                 }
-
+                userService.insertUserRole(sysUser.getUserId(),new Long[]{2L});
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.REGISTER, MessageUtils.message("user.register.success")));
             }
         }

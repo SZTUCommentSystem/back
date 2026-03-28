@@ -63,10 +63,10 @@ public class BTopicCommentController extends BaseController
      * 获取题目评语中间详细信息
      */
     @PreAuthorize("@ss.hasPermi('function:topicComment:query')")
-    @GetMapping(value = "/{topicId}")
-    public AjaxResult getInfo(@PathVariable("topicId") Long topicId)
+    @GetMapping(value = "/{id}")
+    public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return success(bTopicCommentService.selectBTopicCommentByTopicId(topicId));
+        return success(bTopicCommentService.selectBTopicCommentById(id));
     }
 
     /**
@@ -96,9 +96,9 @@ public class BTopicCommentController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('function:topicComment:remove')")
     @Log(title = "题目评语中间", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{topicIds}")
-    public AjaxResult remove(@PathVariable Long[] topicIds)
+	@DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Long[] ids)
     {
-        return toAjax(bTopicCommentService.deleteBTopicCommentByTopicIds(topicIds));
+        return toAjax(bTopicCommentService.deleteBTopicCommentByIds(ids));
     }
 }

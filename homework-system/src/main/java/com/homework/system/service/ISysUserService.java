@@ -137,6 +137,14 @@ public interface ISysUserService
     public void insertUserAuth(Long userId, Long[] roleIds);
 
     /**
+     * 新增用户角色信息
+     *
+     * @param userId 用户ID
+     * @param roleIds 角色组
+     */
+    public void insertUserRole(Long userId, Long[] roleIds);
+
+    /**
      * 修改用户状态
      * 
      * @param user 用户信息

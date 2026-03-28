@@ -13,11 +13,20 @@ public interface BTopicStudentTeacherMapper
 {
     /**
      * 查询作业题目批改标语
-     * 
+     *
      * @param topicStudentId 作业题目批改标语主键
      * @return 作业题目批改标语
      */
     public BTopicStudentTeacher selectBTopicStudentTeacherByTopicStudentId(Long topicStudentId);
+
+    /**
+     * 查询作业题目批改标语
+     *
+     * @param id 作业题目批改标语主键
+     * @return 作业题目批改标语
+     */
+    public BTopicStudentTeacher selectBTopicStudentTeacherById(Long id);
+
 
     /**
      * 查询作业题目批改标语列表
@@ -53,9 +62,21 @@ public interface BTopicStudentTeacherMapper
 
     /**
      * 批量删除作业题目批改标语
-     * 
+     *
      * @param topicStudentIds 需要删除的数据主键集合
      * @return 结果
      */
     public int deleteBTopicStudentTeacherByTopicStudentIds(Long[] topicStudentIds);
+
+    /**
+     * 批量删除作业题目批改标语
+     *
+     * @param ids 需要删除的数据主键集合
+     * @return 结果
+     */
+    public int deleteBTopicStudentTeacherByIds(Long[] ids);
+
+
+
+
 }
